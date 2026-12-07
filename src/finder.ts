@@ -65,3 +65,12 @@ export function forgetGrants(peer: string) {
     return { theirs, mine };
   });
 }
+
+// A match ended (either side unmatched): drop any grants with that person.
+relStore.subscribe(() => {
+  const rels = relStore.get();
+  const g = grantStore.get();
+  [...Object.keys(g.theirs), ...Object.keys(g.mine)]
+    .filter(id => !isMatch(rels[id]))
+    .forEach(forgetGrants);
+});

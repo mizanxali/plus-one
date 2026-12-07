@@ -22,18 +22,35 @@ cd ios && bundle exec pod install   # after native dependency changes
 
 ## Layout
 
-- `App.tsx`: root. Drives the shared frame clock, draws the `Backdrop`, and
-  (for now) shows the design kit.
+- `App.tsx`: root. Drives the shared frame clock, draws the `Backdrop`, runs
+  `boot()` and holds the navigator (onboarding, or the four tabs plus modals).
+- `src/boot.ts`: starts the mesh (or falls back to a local address), demo
+  mode, crossed paths and stale-peer cleanup.
+- `src/mesh.ts`: the only file that touches the SDK. The public card as the
+  `offbeat.v1` service, `profile` service requests, encrypted envelopes,
+  delivery events, battery reporting.
+- `src/net.ts`: the transport seam. Features send and receive envelopes here;
+  the mesh or demo mode (`src/demo.ts`) plugs in underneath.
+- Pure, tested logic: `src/model.ts` (profile, card, filter, distance),
+  `src/matching.ts` (like/match state machine, grants, paths), `src/wire.ts`
+  (envelopes). Tests sit beside them as `*.test.ts`.
+- Stores: `src/me.ts` (my profile, settings, contacts, address), `peers.ts`
+  (who's nearby, profile fetch queue), `likes.ts`, `chat.ts`, `finder.ts`,
+  `paths.ts`, `feed.ts`.
+- `src/screens/`: one file per screen. `src/nav.ts` has the route types,
+  `src/TabBar.tsx` the glass tab bar, `src/form.tsx` the profile form parts.
 - `src/theme.ts`: tokens (`C` colours, `MESH` palette, `F` faces, `T` type,
   `R` radii, `S` spacing, `BLUR`, `M` motion).
 - `src/clock.ts`: `frameClock`, the one shared animation clock. Stops in calm
   mode. `src/motion.ts`: calm mode (Reduce Motion or low power), `useBeat`.
 - `src/graphics/`: Skia. `shaders.ts` (mesh background, photo treatment),
-  `Backdrop.tsx`, `PhotoCard.tsx`, `LowResCanvas.tsx`.
+  `Backdrop.tsx`, `PhotoCard.tsx`, `LowResCanvas.tsx`, and the feed's `Deck.tsx`
+  (swipe stack) and `Grid.tsx` (two-column parallax grid).
 - `src/glass.tsx` (Glass, Pill, Chip, Counter, IconButton, Squish),
   `src/kinetic.tsx` (KineticText, RollingNumber, Pulse, Rise), `src/ui.tsx`
   (Screen, Avatar, AvatarStack, PersonPill), `src/haptics.ts`.
-- `src/screens/Kit.tsx`: every component on one screen, for tuning.
+- `src/screens/Kit.tsx`: every component on one screen, for tuning. Open it
+  by long-pressing the "Me" title.
 - `assets/demo/`: Unsplash demo photos at app size (`raw/` has the originals
   and `credits.json`). `scripts/demo-photos.sh` regenerates them and
   `src/demoPhotos.ts`.
@@ -67,6 +84,15 @@ cd ios && bundle exec pod install   # after native dependency changes
 - **Android 17 debug builds** ask for "nearby devices" on first launch. That's
   React Native's `ACCESS_LOCAL_NETWORK` (to reach Metro), only in debug builds.
 - **Real phones only** for anything Bluetooth; simulators don't test the mesh.
+  On a simulator the mesh fails to start and the app falls back to a local
+  address, so demo mode still works.
+- **Content type:** the SDK only accepts its own `ContentType` values, and the
+  outer type is plaintext. Offbeat sends everything as `text`; the kind is
+  inside the encrypted envelope.
+- **Battery:** the SDK doesn't read the battery on iOS. `src/mesh.ts` reads it
+  with react-native-device-info and reports it on both platforms.
+- **Delivery events can beat `sendMessage`'s promise.** `src/chat.ts` buffers
+  them by SDK id.
 
 ## Conventions
 
@@ -83,5 +109,8 @@ cd ios && bundle exec pod install   # after native dependency changes
 
 ## Status
 
-- **Milestone:** 1 (scaffold) done. Next is 2, the design system.
+- **Milestones 1 to 10** are written: design system, every screen, and the
+  mesh wiring (card, profiles, likes, chat, contact cards, finder, crossed
+  paths, battery). Demo mode runs the whole app alone.
+- **Next:** 11, the field test on real phones (`FIELD_TEST.md`), then 12.
 - **Licence:** MIT-0. Third-party material is listed in `THIRD_PARTY_NOTICES.md`.

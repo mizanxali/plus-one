@@ -101,8 +101,9 @@ the onboarding copy will say plainly.
 | `v` | card version |
 | `n` | first name |
 | `a` | age |
-| `g` | gender (the person picks it, free text allowed) |
-| `i` | interested in |
+| `g` | gender: woman, man or non-binary |
+| `gl` | optional words the person uses for themselves |
+| `s` | show me (who they want to see) |
 | `h` | here for: up to 3 artists |
 | `ph` | photo hash, to decide whether to refetch |
 | `t` | updated at |
@@ -120,16 +121,18 @@ in *and* who are interested in someone like you.
 
 ### Likes and matches
 
-All messages use one `content_type` (`offbeat`) with the kind inside the
-encrypted body: `like`, `match`, `chat`, `find_grant`, `find_revoke`, `unmatch`.
+All messages go out as the SDK's plain `text` content type (the outer type is
+plaintext, so it says nothing) with the kind inside the MLS-encrypted body:
+`like`, `unmatch`, `chat`, `contact`, `read`, `find_grant`, `find_revoke`.
+Anything that arrives unencrypted is dropped.
 
 1. You like B. Your app saves the like and sends `like` to B. If B is out of
    range, the SDK retries for up to 7 days.
 2. B's app saves the incoming like and shows nothing.
 3. If B has already liked you, or likes you later, both apps see a like in
-   each direction. Each marks a match and sends `match`.
-4. Unmatch removes the match on both sides and blocks further messages
-   (`blockUser`).
+   each direction and marks a match on its own; no extra message is needed.
+4. Unmatch closes it on both sides for good: no more likes, chat or finder
+   grants are accepted from that person, and they leave the feed.
 
 **Limitation:** this is honest-client privacy. B's phone holds your like, and a
 modified app could show it. That is the same trust model as hosted dating apps,
@@ -142,8 +145,10 @@ Like rate limit: 1 per person, and passes are local only.
 
 - `sendMessage` to the match's `off1…` address, persisted in MMKV per match.
 - Deduplicate on `message_id`.
-- Delivery ticks from `message_delivered` / `message_failed`, plus read
-  receipts and typing indicators.
+- Delivery ticks from `message_sent` / `message_delivered` / `message_failed`,
+  plus read receipts. The SDK id → message map is persisted, because a match
+  who is away can get the message hours later. No typing indicator: over a
+  multi-hop mesh it would arrive after the message.
 - Chat only opens for matches. Any `chat` from someone who isn't a match is
   dropped.
 
@@ -191,7 +196,7 @@ is up to the two people. To make that easy:
 ### Safety
 
 - 18+ confirmation at onboarding.
-- Block and unmatch from any profile or chat.
+- Unmatch from chat, which also blocks everything further from that person.
 - Visibility switch: "Hide me". This unregisters the service so your card
   stops spreading.
 - Notes and passes never leave the phone.
