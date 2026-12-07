@@ -238,9 +238,13 @@ version.
 ### Performance and battery
 
 - All animation runs on the UI thread (Reanimated 4 and Skia).
-- **Glass is built with Skia's backdrop blur, or with native blur views.** Skia
-  looks the same on iOS and Android; native blur on Android is uneven. The
-  prototype decides, after testing on a mid-range Android.
+- **Glass (decided in the prototype):** native blur on iOS. On Android, tinted
+  glass with no blur. Android's blur can't see Skia's GPU surfaces, so it came
+  out grey.
+- **Soft Skia content renders at one pixel per point** and is scaled up by the
+  GPU: about a ninth of the pixels on a 3x screen, with no visible difference.
+- **One shared frame clock** for every ambient animation. It stops entirely in
+  calm mode.
 - Target: 60 fps on a mid-range Android, measured during the prototype.
 - Respect the system Reduce Motion setting.
 - **On low battery** (under 20%, from the same reading passed to

@@ -1,66 +1,155 @@
 import { useEffect } from 'react';
-import { StatusBar, StyleSheet, Text, useWindowDimensions } from 'react-native';
+import { StatusBar, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { Canvas, Circle, Blur, Group } from '@shopify/react-native-skia';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import {
-  Easing,
-  useDerivedValue,
-  useSharedValue,
-  withRepeat,
-  withTiming,
-} from 'react-native-reanimated';
-import { createMMKV } from 'react-native-mmkv';
+  DarkTheme,
+  NavigationContainer,
+  useNavigation,
+  type Theme,
+} from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import {
+  createBottomTabNavigator,
+  type BottomTabBarProps,
+} from '@react-navigation/bottom-tabs';
+import { useFrameClockDriver } from './src/clock';
+import { Backdrop } from './src/graphics/Backdrop';
+import { useCalm } from './src/motion';
+import { boot } from './src/boot';
+import { useMyProfile } from './src/me';
+import { useNewMatches } from './src/likes';
+import { TabBar } from './src/TabBar';
+import type { RootParams, TabParams } from './src/nav';
+import { C, F } from './src/theme';
+import { Onboarding } from './src/screens/Onboarding';
+import { Nearby } from './src/screens/Nearby';
+import { Matches } from './src/screens/Matches';
+import { Paths } from './src/screens/Paths';
+import { Me } from './src/screens/Me';
+import { Person } from './src/screens/Person';
+import { MatchMoment } from './src/screens/MatchMoment';
+import { Chat } from './src/screens/Chat';
+import { Finder } from './src/screens/Finder';
+import { EditProfile } from './src/screens/EditProfile';
+import { Contacts } from './src/screens/Contacts';
+import { Kit } from './src/screens/Kit';
 
-const storage = createMMKV();
+const Stack = createNativeStackNavigator<RootParams>();
+const Tabs = createBottomTabNavigator<TabParams>();
 
-// Scaffold smoke test: Skia drawing driven by a Reanimated value, plus MMKV.
-// Replaced by the design system in milestone 2.
-export default function App() {
-  const { width, height } = useWindowDimensions();
-  const t = useSharedValue(0);
-  const launches = (storage.getNumber('launches') ?? 0) + 1;
+// Every screen is transparent: the one Backdrop behind the navigator shows
+// through, so the gradient never restarts between screens.
+const theme: Theme = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    background: 'transparent',
+    card: 'transparent',
+    border: 'transparent',
+    primary: C.ink,
+    text: C.ink,
+  },
+  fonts: {
+    regular: { fontFamily: F.regular, fontWeight: 'normal' },
+    medium: { fontFamily: F.medium, fontWeight: 'normal' },
+    bold: { fontFamily: F.semibold, fontWeight: 'normal' },
+    heavy: { fontFamily: F.semibold, fontWeight: 'normal' },
+  },
+};
 
+const renderTabBar = (props: BottomTabBarProps) => <TabBar {...props} />;
+
+function Main() {
+  return (
+    <Tabs.Navigator
+      tabBar={renderTabBar}
+      screenOptions={{
+        headerShown: false,
+        sceneStyle: styles.transparent,
+        animation: 'fade',
+        freezeOnBlur: true,
+      }}
+    >
+      <Tabs.Screen name="Nearby" component={Nearby} />
+      <Tabs.Screen name="Matches" component={Matches} />
+      <Tabs.Screen name="Paths" component={Paths} />
+      <Tabs.Screen name="Me" component={Me} />
+    </Tabs.Navigator>
+  );
+}
+
+/** Opens the "it's mutual" moment whenever a new match lands. */
+function MatchWatcher() {
+  const queue = useNewMatches();
+  const nav = useNavigation();
+  const next = queue[0];
   useEffect(() => {
-    storage.set('launches', launches);
-    t.value = withRepeat(
-      withTiming(1, { duration: 6000, easing: Easing.inOut(Easing.sin) }),
-      -1,
-      true,
-    );
-  }, [launches, t]);
+    if (next) nav.navigate('Match', { id: next });
+  }, [next, nav]);
+  return null;
+}
 
-  const cx = useDerivedValue(() => width * (0.25 + 0.5 * t.value));
-  const cy = useDerivedValue(() => height * (0.6 - 0.3 * t.value));
+export default function App() {
+  useFrameClockDriver(useCalm());
+  const profile = useMyProfile();
+  useEffect(() => {
+    void boot();
+  }, []);
 
   return (
     <GestureHandlerRootView style={styles.fill}>
       <SafeAreaProvider>
         <StatusBar barStyle="light-content" />
-        <Canvas style={StyleSheet.absoluteFill}>
-          <Group>
-            <Blur blur={60} />
-            <Circle cx={cx} cy={cy} r={width * 0.5} color="#7B2CBF" />
-            <Circle
-              cx={width * 0.8}
-              cy={height * 0.8}
-              r={width * 0.35}
-              color="#FF6B35"
-            />
-          </Group>
-        </Canvas>
-        <SafeAreaView style={styles.center}>
-          <Text style={styles.title}>offbeat</Text>
-          <Text style={styles.sub}>launch {launches}</Text>
-        </SafeAreaView>
+        <View style={styles.fill}>
+          <Backdrop />
+          <NavigationContainer theme={theme}>
+            {profile ? <MatchWatcher /> : null}
+            <Stack.Navigator
+              screenOptions={{
+                headerShown: false,
+                contentStyle: styles.transparent,
+                animation: 'fade',
+              }}
+            >
+              {profile ? (
+                <>
+                  <Stack.Screen name="Main" component={Main} />
+                  <Stack.Screen name="Chat" component={Chat} />
+                  <Stack.Group
+                    screenOptions={{
+                      presentation: 'transparentModal',
+                      animation: 'fade_from_bottom',
+                    }}
+                  >
+                    <Stack.Screen name="Person" component={Person} />
+                    <Stack.Screen name="EditProfile" component={EditProfile} />
+                    <Stack.Screen name="Contacts" component={Contacts} />
+                    <Stack.Screen name="Kit" component={Kit} />
+                  </Stack.Group>
+                  <Stack.Group
+                    screenOptions={{
+                      presentation: 'transparentModal',
+                      animation: 'fade',
+                      gestureEnabled: false,
+                    }}
+                  >
+                    <Stack.Screen name="Match" component={MatchMoment} />
+                    <Stack.Screen name="Finder" component={Finder} />
+                  </Stack.Group>
+                </>
+              ) : (
+                <Stack.Screen name="Onboarding" component={Onboarding} />
+              )}
+            </Stack.Navigator>
+          </NavigationContainer>
+        </View>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: '#0B0614' },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  title: { color: '#fff', fontSize: 56, fontWeight: '200' },
-  sub: { color: 'rgba(255,255,255,0.6)', fontSize: 14, marginTop: 8 },
+  fill: { flex: 1, backgroundColor: C.night },
+  transparent: { backgroundColor: 'transparent' },
 });

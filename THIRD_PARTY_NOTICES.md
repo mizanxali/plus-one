@@ -5,6 +5,13 @@ except for the material listed below, which keeps its own license. Dependencies
 installed from npm, CocoaPods or Maven keep their own licenses and are not
 covered by this repository's LICENSE.
 
+## Offline Protocol SDK
+
+`@offline-protocol/mesh-sdk` is not included in this repository; it is
+installed from npm. It is dual-licensed: AGPL-3.0-only, or a commercial
+license from Offline Protocol, Inc. See the installed package's `LICENSE` and
+`LICENSE-COMMERCIAL.md`, and https://www.offlineprotocol.com/docs/operations/licensing.
+
 ## Fonts
 
 `assets/fonts/` and `android/app/src/main/assets/fonts/` contain static
