@@ -1,0 +1,29 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/Urbanist-ExtraLight.ttf",
+      "sha1": "39bb0b89c44f1e40868c5fa9e048a52851d86719"
+    },
+    {
+      "path": "assets/fonts/Urbanist-Light.ttf",
+      "sha1": "bae10fe8f4c9599aed9c0d85e869ff3a6f68d2b0"
+    },
+    {
+      "path": "assets/fonts/Urbanist-Medium.ttf",
+      "sha1": "4e325368f2d733df88ad46a98f906849513d9747"
+    },
+    {
+      "path": "assets/fonts/Urbanist-OFL.txt",
+      "sha1": "a5acdf4da1ecdbf4c60d318774dd85085dc33561"
+    },
+    {
+      "path": "assets/fonts/Urbanist-Regular.ttf",
+      "sha1": "576eb7e029c72c22e867c5fd609b00e6e68a08fe"
+    },
+    {
+      "path": "assets/fonts/Urbanist-SemiBold.ttf",
+      "sha1": "6556ec6b0c409c2922c60ef41274ff4442720077"
+    }
+  ]
+}
