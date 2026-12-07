@@ -3,7 +3,8 @@
 import { useRef } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Heart, Info, LayoutGrid, Layers, Users, X } from 'lucide-react-native';
+import { BluetoothOff, Heart, Info, LayoutGrid, Layers, Users, X } from 'lucide-react-native';
+import { resumeMesh, useMeshState } from '../mesh';
 import { useFeed, useNearbyCount } from '../feed';
 import { like, pass } from '../likes';
 import { setSettings, useMyProfile, useSettings } from '../me';
@@ -28,6 +29,7 @@ export function Nearby({ navigation }: TabProps<'Nearby'>) {
   const me = useMyProfile();
   const myId = useStore(addressStore);
   const myPhoto = imageSource(usePhotoSrc(myId));
+  const mesh = useMeshState();
   const deck = useRef<DeckHandle>(null);
   const open = (id: string) => navigation.navigate('Person', { id });
   const footerPad = insets.bottom + TAB_BAR_HEIGHT + S.xl;
@@ -54,6 +56,9 @@ export function Nearby({ navigation }: TabProps<'Nearby'>) {
       <KineticText text="Who’s here tonight" style={styles.title} />
       <View style={styles.pills}>
         <Pill icon={Users} label={`${nearby} nearby`} />
+        {mesh === 'stopped' ? (
+          <Pill icon={BluetoothOff} label="Paused · Resume" strong onPress={resumeMesh} />
+        ) : null}
       </View>
     </View>
   );

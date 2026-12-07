@@ -19,6 +19,7 @@ import {
   OfflineProtocol,
   requestMeshPermissionsForConfig,
   type IdentityReadyEvent,
+  type MeshStoppedByUserEvent,
   type MessageDeliveredEvent,
   type MessageFailedEvent,
   type MessageReceivedEvent,
@@ -30,7 +31,7 @@ import {
   type ServiceRequestReceivedEvent,
   type ServiceResponseReceivedEvent,
 } from '@offline-protocol/mesh-sdk';
-import { storage } from './store';
+import { createStore, storage, useStore } from './store';
 import { fromCapabilities, toCapabilities } from './model';
 import { CONTENT_TYPE, encodeEnvelope, parseEnvelope, type Envelope } from './wire';
 import { receive, reportDelivery, setMeshTransport } from './net';
@@ -75,6 +76,14 @@ export const protocol = new OfflineProtocol(config);
 const services = new MeshServices();
 
 let me = '';
+
+/**
+ * starting → on; off when it couldn't start (simulator, permissions denied);
+ * stopped when the person tapped Stop on Android's "Mesh Active" notification.
+ */
+export type MeshState = 'starting' | 'on' | 'off' | 'stopped';
+export const meshStateStore = createStore<MeshState>('starting');
+export const useMeshState = () => useStore(meshStateStore);
 
 // ---- profile requests -----------------------------------------------------------
 
@@ -194,6 +203,11 @@ function listen() {
     if (env) receive(e.sender, env);
   });
 
+  // Android only: the transports are already down when this arrives.
+  protocol.on<MeshStoppedByUserEvent>('mesh_stopped_by_user', () => {
+    meshStateStore.set('stopped');
+  });
+
   protocol.on<MessageSentEvent>('message_sent', e => reportDelivery(e.message_id, 'sent'));
   protocol.on<MessageDeliveredEvent>('message_delivered', e =>
     reportDelivery(e.message_id, 'delivered'),
@@ -218,6 +232,7 @@ export function startMesh(): Promise<string> {
   started ??= (async () => {
     // Listeners first: the SDK holds inbound messages until someone listens.
     listen();
+    meshStateStore.set('starting');
     await requestMeshPermissionsForConfig(config);
     const ready = new Promise<string>(res =>
       protocol.on<IdentityReadyEvent>('identity_ready', e => res(e.address)),
@@ -245,9 +260,28 @@ export function startMesh(): Promise<string> {
     discover();
     setInterval(discover, DISCOVER_EVERY_MS);
     battery();
+    meshStateStore.set('on');
     return me;
-  })();
+  })().catch(e => {
+    meshStateStore.set('off');
+    throw e;
+  });
   return started;
+}
+
+/** Brings the mesh back after Stop on the Android notification. */
+export async function resumeMesh() {
+  if (meshStateStore.get() !== 'stopped') return;
+  meshStateStore.set('starting');
+  try {
+    await protocol.start();
+    published = '';
+    await publish();
+    discover();
+    meshStateStore.set('on');
+  } catch {
+    meshStateStore.set('stopped');
+  }
 }
 
 // ---- battery ------------------------------------------------------------------------
@@ -266,7 +300,7 @@ function battery() {
     if (!s || s.batteryLevel == null || s.batteryLevel < 0) return;
     const level = Math.round(s.batteryLevel * 100);
     const charging = s.batteryState === 'charging' || s.batteryState === 'full';
-    protocol.setBatteryState(level, charging);
+    protocol.setBatteryState(level, charging).catch(() => {});
     setBatteryLow(!!s.lowPowerMode || (level < LOW_BATTERY && !charging));
   };
   void check();

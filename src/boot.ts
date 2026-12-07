@@ -32,17 +32,25 @@ export async function boot() {
     }
   });
 
+  // Demo mode doesn't need the mesh, so it never waits for a permission prompt.
+  if (demoOn) setDemo(true);
+
+  // The mesh address never changes, so last launch's shows my card right away.
+  const cached = storage.getString('meshAddress');
+  if (cached) addressStore.set(cached);
   try {
-    addressStore.set(await startMesh());
+    const address = await startMesh();
+    storage.set('meshAddress', address);
+    addressStore.set(address);
   } catch (e) {
     // No mesh (simulator, Bluetooth off, permissions denied): keep a stable
-    // local address so the app and demo mode still work.
+    // address so the app and demo mode still work.
     console.warn('mesh failed to start', e);
+    if (cached) return;
     const local =
       storage.getString('localAddress') ??
       'off1local' + Math.random().toString(36).slice(2, 12);
     storage.set('localAddress', local);
     addressStore.set(local);
   }
-  if (demoOn) setDemo(true);
 }
