@@ -45,7 +45,7 @@ export function Kit() {
 
       <KineticText
         key={replay}
-        text="Who's here tonight"
+        text="Who’s up for a date"
         style={styles.display}
       />
 
@@ -133,7 +133,7 @@ export function Kit() {
 
       <Overline>Glass panel</Overline>
       <Glass style={styles.panel}>
-        <Text style={styles.heading}>It's mutual</Text>
+        <Text style={styles.heading}>It’s a match</Text>
         <Text style={styles.body}>
           You both liked each other. Say hi, and if you want, let them find you
           in the crowd.

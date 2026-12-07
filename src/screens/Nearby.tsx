@@ -53,9 +53,9 @@ export function Nearby({ navigation }: TabProps<'Nearby'>) {
           accessibilityLabel={layout === 'deck' ? 'Show as grid' : 'Show as cards'}
         />
       </View>
-      <KineticText text="Who’s here tonight" style={styles.title} />
+      <KineticText text="Who’s up for a date" style={styles.title} />
       <View style={styles.pills}>
-        <Pill icon={Users} label={`${nearby} nearby`} />
+        <Pill icon={Users} label={`${nearby} looking nearby`} />
         {mesh === 'stopped' ? (
           <Pill icon={BluetoothOff} label="Paused · Resume" strong onPress={resumeMesh} />
         ) : null}
@@ -127,14 +127,14 @@ function Empty({ demo, hasAnyone }: { demo: boolean; hasAnyone: boolean }) {
         </Glass>
       </Pulse>
       <Text style={styles.emptyTitle}>
-        {hasAnyone ? 'You’ve seen everyone here' : 'Looking for people nearby'}
+        {hasAnyone ? 'You’ve seen everyone looking' : 'Looking for dates nearby'}
       </Text>
       <Text style={styles.emptyBody}>
         {hasAnyone
-          ? 'New people show up as they come into range. Passed people come back if you reset them in Me.'
+          ? 'New people looking for a date show up as they come into range. People you passed come back if you reset them in Me.'
           : demo
-            ? 'Simulated people arrive in a moment.'
-            : 'Keep Offbeat open with Bluetooth on. People appear as soon as another phone running Offbeat is in range. Try demo mode in Me to see how it works.'}
+            ? 'Simulated people looking for a date arrive in a moment.'
+            : 'Keep Offbeat open with Bluetooth on. Anyone looking for a date shows up as soon as their phone is in range. Try demo mode in Me to see how it works.'}
       </Text>
     </View>
   );

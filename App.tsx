@@ -79,7 +79,7 @@ function Main() {
   );
 }
 
-/** Opens the "it's mutual" moment whenever a new match lands. */
+/** Opens the "it’s a match" moment whenever a new match lands. */
 function MatchWatcher() {
   const queue = useNewMatches();
   const nav = useNavigation();

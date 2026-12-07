@@ -62,8 +62,8 @@ export function Matches({ navigation }: TabProps<'Matches'>) {
           <Heart size={28} color={C.ink2} strokeWidth={1.4} />
           <Text style={styles.body}>No matches yet</Text>
           <Text style={styles.hint}>
-            Like people in Nearby. When someone likes you back, they show up
-            here and you can chat.
+            Like the people you’d date in Nearby. When someone likes you back,
+            it’s a match: they show up here and you can chat.
           </Text>
         </Glass>
       )}

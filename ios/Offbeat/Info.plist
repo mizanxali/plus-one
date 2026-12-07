@@ -34,9 +34,9 @@
 		<true/>
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Offbeat uses Bluetooth to find people at the same event and to message your matches, with no internet.</string>
+	<string>Offbeat uses Bluetooth to find people looking for a date at the same event and to message your matches, with no internet.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Choose the one photo people nearby see on your card.</string>
+	<string>Choose the one photo people nearby see on your dating card.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIAppFonts</key>

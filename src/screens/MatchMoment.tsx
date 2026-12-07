@@ -1,4 +1,4 @@
-// "It's mutual": the two photos fly in from opposite sides and collide, a
+// "It’s a match": the two photos fly in from opposite sides and collide, a
 // glass ripple spreads from the impact, and the headline staggers in.
 
 import { useEffect } from 'react';
@@ -81,7 +81,7 @@ export function MatchMoment({ route, navigation }: RootProps<'Match'>) {
 
   return (
     <View style={[styles.fill, { paddingTop: insets.top + S.xxl, paddingBottom: insets.bottom + S.xl }]}>
-      <KineticText text="It’s mutual" style={styles.hero} delay={250} />
+      <KineticText text="It’s a match" style={styles.hero} delay={250} />
       <Rise delay={700}>
         <Text style={styles.sub}>You and {name} liked each other.</Text>
       </Rise>

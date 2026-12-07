@@ -40,8 +40,9 @@ export function Paths({ navigation }: TabProps<'Paths'>) {
     <Screen style={{ paddingBottom: TAB_BAR_HEIGHT + S.xxl * 2 }}>
       <KineticText text="Crossed paths" style={styles.title} align="left" />
       <Text style={styles.hint}>
-        Everyone you’ve been close to, even with your phone in your pocket.
-        Only on this phone.
+        Everyone looking for a date you’ve been close to, even with your
+        phone in your pocket. A second look at the one you walked past. Only
+        on this phone.
       </Text>
       {list.length ? (
         list.map(([id, p], i) => (
@@ -60,8 +61,8 @@ export function Paths({ navigation }: TabProps<'Paths'>) {
           <Footprints size={28} color={C.ink2} strokeWidth={1.4} />
           <Text style={styles.body}>Nobody yet</Text>
           <Text style={styles.hint}>
-            People you pass close by show up here, with how many times you’ve
-            crossed paths.
+            People looking for a date who pass close by show up here, with how
+            many times you’ve crossed paths.
           </Text>
         </Glass>
       )}

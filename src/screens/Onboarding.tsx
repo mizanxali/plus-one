@@ -102,11 +102,12 @@ export function Onboarding() {
                 <Text style={styles.badgeText}>no signal needed</Text>
               </Glass>
             </Pulse>
-            <KineticText text="Find your people in the crowd" style={styles.hero} />
+            <KineticText text="Find a date in the crowd" style={styles.hero} />
             <Rise delay={900}>
               <Text style={styles.lede}>
-                Offbeat finds people near you at gigs and festivals over
-                Bluetooth, phone to phone. No accounts, no servers, no signal.
+                Offbeat is a dating app for gigs and festivals. It shows you
+                who’s here and looking for a date, phone to phone over
+                Bluetooth. No accounts, no servers, no signal.
               </Text>
             </Rise>
           </View>
@@ -116,8 +117,8 @@ export function Onboarding() {
           <View style={styles.block}>
             <KineticText text="How it works" style={styles.title} align="left" />
             <Rule icon={Bluetooth} title="Your card is public">
-              Anyone nearby running Offbeat can see your first name, age,
-              photo and who you’re here for.
+              Anyone nearby looking for a date on Offbeat can see your first
+              name, age, photo and who you’re here for.
             </Rule>
             <Rule icon={Heart} title="Likes are private">
               Nobody hears about a like unless it’s mutual. Then you match and
@@ -127,9 +128,9 @@ export function Onboarding() {
               Everyone sees a rough distance only. A match can find you in the
               crowd only while you let them.
             </Rule>
-            <Rule icon={ShieldCheck} title="Swap details before you leave">
-              Offbeat never uses the internet. If a match is going somewhere,
-              share your contacts before the night ends.
+            <Rule icon={ShieldCheck} title="Swap numbers before you leave">
+              Offbeat never uses the internet. If a date is going somewhere,
+              swap numbers before the night ends.
             </Rule>
             <Glass style={styles.row}>
               <Text style={styles.body}>I’m 18 or older</Text>
@@ -144,7 +145,7 @@ export function Onboarding() {
 
         {step === 'name' ? (
           <View style={styles.block}>
-            <KineticText text="What should people call you?" style={styles.title} align="left" />
+            <KineticText text="What should your dates call you?" style={styles.title} align="left" />
             <Field
               label="First name"
               value={name}
@@ -160,7 +161,7 @@ export function Onboarding() {
               onChangeText={t => setAge(t.replace(/\D/g, '').slice(0, 2))}
               keyboardType="number-pad"
               placeholder="18+"
-              hint={age && !ok.name && name.trim() ? 'Offbeat is for people 18 and over.' : undefined}
+              hint={age && !ok.name && name.trim() ? 'Offbeat is a dating app for people 18 and over.' : undefined}
             />
           </View>
         ) : null}
@@ -186,7 +187,7 @@ export function Onboarding() {
               maxLength={MAX_NAME}
               placeholder="Shown instead of the option above"
             />
-            <Text style={styles.label}>Show me</Text>
+            <Text style={styles.label}>I want to date</Text>
             <View style={styles.wrap}>
               {GENDERS.map(g => (
                 <Choice
@@ -198,7 +199,7 @@ export function Onboarding() {
               ))}
             </View>
             <Text style={styles.hint}>
-              You’ll only see people who’d also want to see you.
+              You’ll only see people who’d also want to date someone like you.
             </Text>
           </View>
         ) : null}
@@ -255,8 +256,8 @@ export function Onboarding() {
               <View style={styles.flex}>
                 <Text style={styles.body}>Demo mode</Text>
                 <Text style={styles.hint}>
-                  Fill the room with simulated people, to try Offbeat alone.
-                  Turn it off in Me.
+                  Fill the room with simulated people looking for a date, to
+                  try Offbeat alone. Turn it off in Me.
                 </Text>
               </View>
               <Switch value={demo} onValueChange={setDemo} accessibilityLabel="Demo mode" />

@@ -1,6 +1,6 @@
 # Offbeat
 
-React Native app for offline dating at festivals and concerts. Phones find each
+React Native dating app for festivals and concerts, fully offline. Phones find each
 other over Bluetooth with `@offline-protocol/mesh-sdk`; there are no accounts,
 no servers and no internet use at all. You like people privately; a mutual like
 is a match, which opens chat and (with consent) a hot/cold finder.
@@ -103,7 +103,9 @@ cd ios && bundle exec pod install   # after native dependency changes
   (Reanimated, Skia). Ambient motion must stop in calm mode (`useCalm`).
 - **Privacy:** message kinds travel inside the encrypted body under one
   `content_type`, never as distinct plaintext types.
-- **Copy:** never guess pronouns or gender from names.
+- **Copy:** Offbeat is a dating app, and the copy says so: "looking for a
+  date", "who you'd date", "it's a match". Never generic "meet people" or
+  "find your people". Never guess pronouns or gender from names.
 - **Git:** commit after each step; commit messages are all lowercase, with no
   AI attribution.
 

@@ -72,7 +72,7 @@ export function Me({ navigation }: TabProps<'Me'>) {
       >
         <KineticText text="Me" style={styles.title} align="left" />
       </Pressable>
-      <Text style={styles.hint}>How you look to people nearby.</Text>
+      <Text style={styles.hint}>Your dating card, as people nearby see it.</Text>
       <View style={styles.center}>
         <PhotoCard
           photo={photo}
@@ -89,14 +89,14 @@ export function Me({ navigation }: TabProps<'Me'>) {
       <Row
         icon={Contact}
         label="Contact details"
-        sub="What you can share with a match"
+        sub="What you can share with a date"
         onPress={() => navigation.navigate('Contacts')}
       />
 
       <Overline>Visibility</Overline>
       <Toggle
         label="Hide me"
-        sub="Stop showing your card to people nearby. Matches can still message you."
+        sub="Stop showing your card to people looking for a date. Matches can still message you."
         value={settings.hidden}
         onChange={v => setSettings({ hidden: v })}
       />
@@ -104,7 +104,7 @@ export function Me({ navigation }: TabProps<'Me'>) {
       <Overline>App</Overline>
       <Toggle
         label="Demo mode"
-        sub="Simulated people nearby, to try Offbeat alone."
+        sub="Simulated people looking for a date, to try Offbeat alone."
         value={settings.demo}
         onChange={v => setSettings({ demo: v })}
       />

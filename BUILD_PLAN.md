@@ -1,10 +1,14 @@
 # Offbeat build plan
 
-Offline dating for festivals and concerts. Offbeat finds people near you over
-Bluetooth, phone to phone, with no accounts and no signal needed. You like
-people privately; when it's mutual you match, chat, and (if you both agree) use
-a hot/cold finder to meet in the crowd. Fully offline: no servers, no internet,
-ever. If a match is going somewhere, you swap contact details before you leave.
+A dating app for festivals and concerts, fully offline. Offbeat shows you who's
+nearby and looking for a date over Bluetooth, phone to phone, with no accounts
+and no signal needed. You like people privately; when it's mutual you match,
+chat, and (if you both agree) use a hot/cold finder to find each other in the
+crowd. No servers, no internet, ever. If a date is going well, you swap numbers
+before you leave.
+
+**Copy:** Offbeat is explicitly for finding a date. Say so in the app and the
+docs ("looking for a date", "who you'd date"), never generic "meet people".
 
 Built on `@offline-protocol/mesh-sdk` like Radius, WeCare and the other demos.
 
@@ -236,7 +240,7 @@ version.
 | Feed (grid) | Offset staggered columns like the right screen, scrolling at different speeds for parallax. |
 | Beat pulse | The name's motif. Accents (the like button, the nearby counter, the gradient blobs) pulse subtly on the off-beat at a fixed tempo. It doesn't use the mic. |
 | Arrivals | New people fly in as cards, and counters roll like an odometer. |
-| Match | The two photos collide, a glass ripple spreads, and "it's mutual" staggers in letter by letter. |
+| Match | The two photos collide, a glass ripple spreads, and "it's a match" staggers in letter by letter. |
 | Finder | The screen heats from cool teal to ember orange and pulses faster as you get closer, with Radius's Geiger haptics. |
 | Headlines | Letters stagger in. The wordmark drifts. |
 

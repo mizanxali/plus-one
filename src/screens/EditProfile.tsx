@@ -113,7 +113,7 @@ export function EditProfile({ navigation }: RootProps<'EditProfile'>) {
           onChangeText={setGenderLabel}
           maxLength={MAX_NAME}
         />
-        <Overline>Show me</Overline>
+        <Overline>I want to date</Overline>
         <View style={styles.wrap}>
           {GENDERS.map(g => (
             <Choice

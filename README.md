@@ -1,21 +1,21 @@
 # Offbeat
 
-Meet people at a festival or a gig, with no signal. Offbeat shows you who's here, phone to phone over Bluetooth. You like people privately, and a mutual like opens a chat and, if you both want, a hot/cold finder to meet up in the crowd.
+A dating app for festivals and gigs that works with no signal. Offbeat shows you who's here and looking for a date, phone to phone over Bluetooth. You like people privately; when it's mutual it's a match, which opens a chat and, if you both want, a hot/cold finder to find each other in the crowd.
 
-There are no accounts, no servers and no internet use at all. Everything lives on the phones, so swap contacts before the night ends.
+There are no accounts, no servers and no internet use at all. Everything lives on the phones, so if the date is going well, swap numbers before the night ends.
 
 ## Features
 
-- **Who's here tonight:** everyone nearby running Offbeat, as a swipe deck or a two-column grid. Each card shows a photo, name, age and the artists they're here for. Distance is fuzzy on purpose: close, nearby or in the crowd. There's no map and no position.
-- **Two-way filter:** you only see people you want to see who also want to see someone like you.
-- **Private likes:** a like reaches the other phone but shows nothing. When they like you too, both phones get the "it's mutual" moment. Passes never leave your phone.
+- **Who's up for a date:** everyone nearby looking for a date on Offbeat, as a swipe deck or a two-column grid. Each card shows a photo, name, age and the artists they're here for. Distance is fuzzy on purpose: close, nearby or in the crowd. There's no map and no position.
+- **Two-way filter:** you only see people you'd date who'd also want to date someone like you.
+- **Private likes:** a like reaches the other phone but shows nothing. When they like you too, both phones get the "it's a match" moment. Passes never leave your phone.
 - **Chat:** end-to-end encrypted, with sent, delivered and read ticks. A message to a match who wandered off goes out when they're back in range.
-- **Swap contacts:** share a card with your phone number, Instagram or anything else, chosen each time. Nothing is shared by default.
+- **Swap numbers:** share a card with your phone number, Instagram or anything else, chosen each time. Nothing is shared by default.
 - **Finder with consent:** a match can turn on "Help them find me" for 30 minutes. You then get a hot/cold screen that follows their Bluetooth signal, with haptics that speed up as you get closer. Further away, it says how many phones apart you are.
-- **Crossed paths:** everyone you've been near, how often and when you last saw them, including while your phone was in your pocket.
+- **Crossed paths:** everyone looking for a date you've been near, how often and when you last saw them, including while your phone was in your pocket. A second look at the one you walked past.
 - **Hide me:** take your card off the air at any time. Matches can still message you.
 - **Low power:** the moving background stops under 20% battery, or by hand.
-- **Demo mode:** simulated people who like you back and reply, to try it alone.
+- **Demo mode:** simulated people looking for a date, who like you back and reply, to try it alone.
 
 ## How it works
 
@@ -59,7 +59,7 @@ Start the Android emulator with `-gpu host`; the software GPU is far too slow fo
 
 ### Demo mode
 
-On by default at the end of onboarding, or under **Me → Demo mode**. Sixteen simulated people show up beside any real phones nearby; some of them like you back and answer messages. **Me → Reset demo matches and chats** starts them over.
+On by default at the end of onboarding, or under **Me → Demo mode**. Sixteen simulated people looking for a date show up beside any real phones nearby; some of them like you back and answer messages. **Me → Reset demo matches and chats** starts them over.
 
 Long-press the **Me** title for the design kit: every component on one screen.
 
