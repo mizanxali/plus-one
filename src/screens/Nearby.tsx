@@ -5,7 +5,7 @@ import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BluetoothOff, Heart, Info, LayoutGrid, Layers, Users, X } from 'lucide-react-native';
 import { resumeMesh, useMeshState } from '../mesh';
-import { useFeed, useNearbyCount } from '../feed';
+import { useFeed, useNearbyCount, useStableOrder } from '../feed';
 import { like, pass } from '../likes';
 import { setSettings, useMyProfile, useSettings } from '../me';
 import { addressStore } from '../me';
@@ -23,7 +23,7 @@ import { C, R, S, T } from '../theme';
 export function Nearby({ navigation }: TabProps<'Nearby'>) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  const feed = useFeed();
+  const feed = useStableOrder(useFeed());
   const nearby = useNearbyCount();
   const { layout, demo } = useSettings();
   const me = useMyProfile();
