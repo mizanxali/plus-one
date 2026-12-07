@@ -6,11 +6,11 @@
 
 import type { ImageSourcePropType } from 'react-native';
 import { DEMO_PHOTOS } from './demoPhotos';
-import { setFakeTransport, receive } from './net';
+import { setFakeTransport, receive, reportDelivery } from './net';
 import { removePeers, sawCard, sawRssi, upsertPeer } from './peers';
 import { cardOf, type Gender, type Profile } from './model';
 import { relStore } from './likes';
-import { storage } from './store';
+import { forgetThread } from './chat';
 
 type Seed = {
   name: string;
@@ -104,7 +104,9 @@ function fakeTransport(i: number) {
       return JSON.stringify(profileOf(i, 1));
     },
     send: async (_to: string, e: Parameters<typeof receive>[1]) => {
-      const sdkId = `demo-${++msgSeq}`;
+      // Unique across launches: chat drops a reply id it has seen before.
+      const sdkId = `demo-${Date.now().toString(36)}-${++msgSeq}`;
+      later(400, () => reportDelivery(sdkId, 'delivered'));
       switch (e.k) {
         case 'like':
           // Deterministic per person, so a demo is repeatable.
@@ -193,8 +195,5 @@ export function resetDemo() {
     ids.forEach(id => delete next[id]);
     return next;
   });
-  ids.forEach(id => {
-    storage.remove(`chat:${id}`);
-    storage.remove(`readSent:${id}`);
-  });
+  ids.forEach(forgetThread);
 }

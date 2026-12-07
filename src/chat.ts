@@ -183,9 +183,26 @@ export function useThread(peer: string): Message[] {
 
 export const useUnread = () => useStore(unreadStore);
 
-export function lastMessage(peer: string): Message | undefined {
-  const ms = load(peer);
+/** The newest message in a thread; re-renders when it changes. */
+export function useLastMessage(peer: string): Message | undefined {
+  const ms = useThread(peer);
   return ms[ms.length - 1];
+}
+
+/** Deletes one thread (demo reset). */
+export function forgetThread(peer: string) {
+  storage.remove(`chat:${peer}`);
+  storage.remove(`readSent:${peer}`);
+  threads.set(prev => {
+    const next = { ...prev };
+    delete next[peer];
+    return next;
+  });
+  unreadStore.set(prev => {
+    const next = { ...prev };
+    delete next[peer];
+    return next;
+  });
 }
 
 export function clearChats() {

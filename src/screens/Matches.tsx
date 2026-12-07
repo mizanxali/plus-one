@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Heart } from 'lucide-react-native';
 import { matchIds, useRels } from '../likes';
-import { lastMessage, useUnread } from '../chat';
+import { useLastMessage, useUnread } from '../chat';
 import { cachedProfile, usePeers } from '../peers';
 import { imageSource, usePhotoSrc } from '../photos';
 import { Glass } from '../glass';
@@ -93,7 +93,7 @@ function Row({ id, unread, onPress }: { id: string; unread: number; onPress: () 
   const src = imageSource(usePhotoSrc(id));
   const name = useName(id);
   const inRange = !!usePeers()[id];
-  const last = lastMessage(id);
+  const last = useLastMessage(id);
   const preview = last
     ? `${last.mine ? 'You: ' : ''}${last.card ? 'Shared contact details' : last.text}`
     : 'Say hi';
