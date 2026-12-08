@@ -1,14 +1,14 @@
-# Offbeat build plan
+# Plus One build plan
 
 A proximity dating app, fully offline: find a date among the people physically
-around you, in a coffee shop, a restaurant, the cinema, a park or at a gig. Offbeat
+around you, in a coffee shop, a restaurant, the cinema, a park or at a gig. Plus One
 shows you who's nearby and looking for a date over Bluetooth, phone to phone, with no accounts
 and no signal needed. You like people privately; when it's mutual you match,
 chat, and (if you both agree) use a hot/cold finder to find each other in the
 room. No servers, no internet, ever. If a date is going well, you swap numbers
 before you leave.
 
-**Copy:** Offbeat is explicitly for finding a date. Say so in the app and the
+**Copy:** Plus One is explicitly for finding a date. Say so in the app and the
 docs ("looking for a date", "who you'd date"), never generic "meet people".
 
 Built on `@offline-protocol/mesh-sdk` like Radius, WeCare and the other demos.
@@ -88,16 +88,16 @@ Added for the design (see Design):
 
 ### Reused from Radius
 
-| Radius | Offbeat |
+| Radius | Plus One |
 |---|---|
 | `src/mesh.ts` | Same setup: per-install profile, BLE with `advertiseNodeHash`. Bump to 0.34 and use `appLabel`. |
 | `src/peers.ts` | Peer store, RSSI EMA, 90 s staleness, request/response, profile prefetch. Add a photo fetch queue. |
-| `src/profile.ts` | Card ↔ capabilities encoding, with offbeat's fields. |
+| `src/profile.ts` | Card ↔ capabilities encoding, with Plus One's fields. |
 | `src/screens/Finder.tsx` | Hot/cold finder, gated behind consent. |
 | `src/theme.ts`, `src/ui.tsx` | The token/kit file split only. The look is new (see Design). |
 | `src/demo.ts` | Fake peers. They also feed the design prototype, before any Bluetooth work. |
 
-### Public card (service `offbeat.v1`, signed, not encrypted)
+### Public card (service `plusone.v1`, signed, not encrypted)
 
 Small, so it spreads quickly. Anyone nearby running the SDK can read it, which
 the onboarding copy will say plainly.
@@ -189,14 +189,14 @@ walked past while your phone was in your pocket shows up later.
 
 ### Swapping contacts
 
-Offbeat has no internet channel, so leaving with a way to reach each other
+Plus One has no internet channel, so leaving with a way to reach each other
 is up to the two people. To make that easy:
 
 - A "share my contacts" button in chat sends a contact card (phone, Instagram,
   whatever you filled in under Me) as a normal encrypted chat message. You
   choose what to include each time; nothing is shared by default.
 - Matches and chat history stay on the phone after you part. If you're ever near
-  each other again with Offbeat open, the thread picks up: addresses are stable
+  each other again with Plus One open, the thread picks up: addresses are stable
   and the SDK keeps retrying unsent messages for up to 7 days.
 
 ### Safety
@@ -222,7 +222,7 @@ Dark only: it reads well in a dim bar or cinema and in daylight alike, and keeps
 | Glass | Frosted panels and pills: heavy blur, a white fill at about 8–12%, a 1 px light edge on top and a soft inner highlight. Used for pills, counters, the tab bar, chips, headers and sheets. |
 | Photo cards | Large radius (28–32), full-bleed photo. Name and details sit bottom-left in thin light type. Tags are glass pills on the photo. |
 | Type | A thin, wide geometric sans like the reference (an OFL font such as Urbanist or Outfit), in light and regular weights. Display sizes for names and headlines. |
-| Wordmark | A giant outlined "offbeat" behind the content, drifting slowly. |
+| Wordmark | A giant outlined "plus one" behind the content, drifting slowly. |
 | Counters | Glass pills with an icon and a number (nearby, likes, matches), plus stacked avatars like the reference. |
 
 ### Photo treatment
@@ -311,6 +311,7 @@ phones, before any Bluetooth work.
 ## Settled
 
 - Fully offline; no relay.
+- Named Plus One (was Offbeat until 2026-12-08).
 - "Into" is free text, up to 3 interests (was "here for: artists" before the rebrand).
 - iOS and Android from day one.
 - No deadline: milestones run in order, and quality wins over speed.

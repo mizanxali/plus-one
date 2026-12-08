@@ -1,7 +1,7 @@
 // What phones send each other in direct (end-to-end encrypted) messages.
 // The outer content type is plaintext, so every kind travels as plain `text`
 // (what any chat message looks like) with the kind inside the encrypted body:
-// phones relaying the message can't tell a like from a chat, or Offbeat from
+// phones relaying the message can't tell a like from a chat, or Plus One from
 // any other mesh app. Pure, so `node --test` can run it.
 
 export const CONTENT_TYPE = 'text';

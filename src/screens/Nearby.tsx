@@ -134,7 +134,7 @@ function Empty({ demo, hasAnyone }: { demo: boolean; hasAnyone: boolean }) {
           ? 'New people looking for a date show up as they come into range. People you passed come back if you reset them in Me.'
           : demo
             ? 'Simulated people looking for a date arrive in a moment.'
-            : 'Keep Offbeat open with Bluetooth on. Anyone looking for a date shows up as soon as their phone is in range. Try demo mode in Me to see how it works.'}
+            : 'Keep Plus One open with Bluetooth on. Anyone looking for a date shows up as soon as their phone is in range. Try demo mode in Me to see how it works.'}
       </Text>
     </View>
   );

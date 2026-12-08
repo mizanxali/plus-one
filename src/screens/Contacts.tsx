@@ -46,7 +46,7 @@ export function Contacts({ navigation }: RootProps<'Contacts'>) {
       </View>
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
         <Text style={styles.hint}>
-          Offbeat never uses the internet, so once you leave, a date can only
+          Plus One never uses the internet, so once you leave, a date can only
           reach you through details you’ve shared. These stay on this phone
           until you share them in a chat, and you confirm each time.
         </Text>

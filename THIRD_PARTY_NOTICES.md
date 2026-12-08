@@ -25,7 +25,7 @@ Font License 1.1; the text is in `assets/fonts/Urbanist-OFL.txt`.
 `assets/demo/` (and the 640 px originals in `assets/demo/raw/`) are photos from
 [Unsplash](https://unsplash.com), used under the
 [Unsplash License](https://unsplash.com/license). They are not covered by this
-repository's LICENSE. The people in them are not Offbeat users and the names
+repository's LICENSE. The people in them are not Plus One users and the names
 shown with them in demo mode are made up. `assets/demo/raw/credits.json` has the
 same list.
 

@@ -1,5 +1,5 @@
 // The app-wide background: the drifting gradient mesh plus the giant outlined
-// "offbeat" wordmark. Rendered once behind the navigator.
+// "plus one" wordmark. Rendered once behind the navigator.
 
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import {
@@ -63,7 +63,7 @@ export function Backdrop({ wordmark = true }: { wordmark?: boolean }) {
 function Wordmark({ width, height }: { width: number; height: number }) {
   const size = height * 0.34;
   const font = useFont(FONT_FILES.hairline, size);
-  const textWidth = font ? font.measureText('offbeat').width : 0;
+  const textWidth = font ? font.measureText('plus one').width : 0;
   const canvasW = textWidth + 8;
   const canvasH = size * 1.05;
 
@@ -86,7 +86,7 @@ function Wordmark({ width, height }: { width: number; height: number }) {
         <Text
           x={4}
           y={size * 0.8}
-          text="offbeat"
+          text="plus one"
           font={font}
           color="rgba(255,255,255,0.10)"
           style="stroke"

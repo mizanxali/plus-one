@@ -182,7 +182,7 @@ export function Chat({ route, navigation }: RootProps<'Chat'>) {
         ListEmptyComponent={
           <Text style={styles.emptyText}>
             You matched. Say hi, find each other while you’re both here, and
-            if it’s going well, swap numbers before one of you leaves: Offbeat
+            if it’s going well, swap numbers before one of you leaves: Plus One
             doesn’t use the internet.
           </Text>
         }

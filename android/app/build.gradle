@@ -79,7 +79,7 @@ android {
 
     namespace "com.offbeat"
     defaultConfig {
-        applicationId "com.offlineprotocol.offbeat"
+        applicationId "com.offlineprotocol.plusone"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

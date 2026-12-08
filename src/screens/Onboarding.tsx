@@ -1,4 +1,4 @@
-// First run: what Offbeat is, the rules, then the profile, one step a screen.
+// First run: what Plus One is, the rules, then the profile, one step a screen.
 
 import { useState } from 'react';
 import {
@@ -105,7 +105,7 @@ export function Onboarding() {
             <KineticText text="Find a date right where you are" style={styles.hero} />
             <Rise delay={900}>
               <Text style={styles.lede}>
-                Offbeat is a dating app for wherever you are: a coffee shop,
+                Plus One is a dating app for wherever you are: a coffee shop,
                 a park, the cinema, a gig. It shows you who’s around you right
                 now and looking for a date, phone to phone over Bluetooth. No
                 accounts, no servers, no signal needed.
@@ -118,7 +118,7 @@ export function Onboarding() {
           <View style={styles.block}>
             <KineticText text="How it works" style={styles.title} align="left" />
             <Rule icon={Bluetooth} title="Your card is public">
-              Anyone nearby looking for a date on Offbeat can see your first
+              Anyone nearby looking for a date on Plus One can see your first
               name, age, photo and what you’re into.
             </Rule>
             <Rule icon={Heart} title="Likes are private">
@@ -130,7 +130,7 @@ export function Onboarding() {
               room only while you let them.
             </Rule>
             <Rule icon={ShieldCheck} title="Swap numbers before you leave">
-              Offbeat never uses the internet. If a date is going somewhere,
+              Plus One never uses the internet. If a date is going somewhere,
               swap numbers before one of you leaves.
             </Rule>
             <Glass style={styles.row}>
@@ -162,7 +162,7 @@ export function Onboarding() {
               onChangeText={t => setAge(t.replace(/\D/g, '').slice(0, 2))}
               keyboardType="number-pad"
               placeholder="18+"
-              hint={age && !ok.name && name.trim() ? 'Offbeat is a dating app for people 18 and over.' : undefined}
+              hint={age && !ok.name && name.trim() ? 'Plus One is a dating app for people 18 and over.' : undefined}
             />
           </View>
         ) : null}
@@ -218,7 +218,7 @@ export function Onboarding() {
             </View>
             <Text style={styles.hint}>
               It’s kept small so it travels quickly between phones, and gets
-              Offbeat’s look on everyone’s screen.
+              Plus One’s look on everyone’s screen.
             </Text>
           </View>
         ) : null}
@@ -258,7 +258,7 @@ export function Onboarding() {
                 <Text style={styles.body}>Demo mode</Text>
                 <Text style={styles.hint}>
                   Fill the room with simulated people looking for a date, to
-                  try Offbeat alone. Turn it off in Me.
+                  try Plus One alone. Turn it off in Me.
                 </Text>
               </View>
               <Switch value={demo} onValueChange={setDemo} accessibilityLabel="Demo mode" />

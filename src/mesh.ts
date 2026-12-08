@@ -2,7 +2,7 @@
 // requests, and end-to-end encrypted messages. Everything else in the app
 // talks to it through src/net.ts and src/peers.ts.
 //
-// - Public card: registered as the `offbeat.v1` service; its capabilities
+// - Public card: registered as the `plusone.v1` service; its capabilities
 //   carry the card (name, age, what you're into). Anyone nearby sees it.
 // - Full profile (photo, bio, prompts): a `profile` service request, answered
 //   only with what the card already promises is public.
@@ -39,8 +39,8 @@ import { myCard, myProfile, profileStore, settingsStore } from './me';
 import { peerStore, sawCard, sawRssi } from './peers';
 import { setBatteryLow } from './motion';
 
-export const SERVICE_ID = 'offbeat.v1';
-const APP_ID = 'offbeat';
+export const SERVICE_ID = 'plusone.v1';
+const APP_ID = 'plusone';
 const DISCOVER_EVERY_MS = 10_000;
 const REQUEST_TIMEOUT_MS = 30_000;
 
@@ -195,7 +195,7 @@ function listen() {
   });
 
   protocol.on<MessageReceivedEvent>('message_received', e => {
-    // Offbeat only ever sends encrypted envelopes under its own content type.
+    // Plus One only ever sends encrypted envelopes under its own content type.
     if (e.content_type !== CONTENT_TYPE || e.encrypted === false) return;
     if (e.app_id && e.app_id !== APP_ID) return;
     if (!e.sender || e.sender === me) return;

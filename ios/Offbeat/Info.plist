@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Offbeat</string>
+	<string>Plus One</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -34,7 +34,7 @@
 		<true/>
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Offbeat uses Bluetooth to find people around you who are looking for a date and to message your matches, with no internet.</string>
+	<string>Plus One uses Bluetooth to find people around you who are looking for a date and to message your matches, with no internet.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose the one photo people nearby see on your dating card.</string>
 	<key>RCTNewArchEnabled</key>

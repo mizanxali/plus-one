@@ -1,4 +1,4 @@
-// A profile photo card: the photo drawn in Skia with the Offbeat treatment,
+// A profile photo card: the photo drawn in Skia with the Plus One treatment,
 // a bottom scrim, then the name, details and "# tag" chips in glass on top.
 
 import type { ReactNode } from 'react';

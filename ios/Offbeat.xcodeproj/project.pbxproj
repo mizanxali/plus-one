@@ -311,7 +311,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.offlineprotocol.offbeat;
+				PRODUCT_BUNDLE_IDENTIFIER = com.offlineprotocol.plusone;
 				PRODUCT_NAME = Offbeat;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -341,7 +341,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.offlineprotocol.offbeat;
+				PRODUCT_BUNDLE_IDENTIFIER = com.offlineprotocol.plusone;
 				PRODUCT_NAME = Offbeat;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;

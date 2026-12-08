@@ -1,4 +1,4 @@
-// Demo mode: simulated people nearby, for trying Offbeat alone and for the
+// Demo mode: simulated people nearby, for trying Plus One alone and for the
 // prototype. They go through the same stores and transport seam as real
 // peers: cards arrive, signal strength drifts, some like you back, they reply
 // to chat and accept finder requests. Names and details are made up; the

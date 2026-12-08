@@ -1,6 +1,6 @@
 #!/bin/sh
 # Turns assets/demo/raw/*.jpg into app-sized demo photos (what a real profile
-# photo looks like after Offbeat resizes it for Bluetooth: 320 px wide, about
+# photo looks like after Plus One resizes it for Bluetooth: 320 px wide, about
 # 20 KB) and regenerates src/demoPhotos.ts. macOS only (uses sips).
 set -eu
 cd "$(dirname "$0")/.."

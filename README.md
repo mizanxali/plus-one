@@ -1,12 +1,12 @@
-# Offbeat
+# Plus One
 
-A dating app for wherever you are right now: a coffee shop, a restaurant, the cinema, a park, a gig. Offbeat shows you who's around you and looking for a date, phone to phone over Bluetooth, with no signal needed. You like people privately; when it's mutual it's a match, which opens a chat and, if you both want, a hot/cold finder to find each other in the room.
+A dating app for wherever you are right now: a coffee shop, a restaurant, the cinema, a park, a gig. Plus One shows you who's around you and looking for a date, phone to phone over Bluetooth, with no signal needed. You like people privately; when it's mutual it's a match, which opens a chat and, if you both want, a hot/cold finder to find each other in the room.
 
 There are no accounts, no servers and no internet use at all. Everything lives on the phones, so if it's going well, swap numbers before one of you leaves.
 
 ## Features
 
-- **Who's up for a date:** everyone nearby looking for a date on Offbeat, as a swipe deck or a two-column grid. Each card shows a photo, name, age and up to three things they're into. Distance is fuzzy on purpose: close, nearby or further away. There's no map and no position.
+- **Who's up for a date:** everyone nearby looking for a date on Plus One, as a swipe deck or a two-column grid. Each card shows a photo, name, age and up to three things they're into. Distance is fuzzy on purpose: close, nearby or further away. There's no map and no position.
 - **Two-way filter:** you only see people you'd date who'd also want to date someone like you.
 - **Private likes:** a like reaches the other phone but shows nothing. When they like you too, both phones get the "it's a match" moment. Passes never leave your phone.
 - **Chat:** end-to-end encrypted, with sent, delivered and read ticks. A message to a match who wandered off goes out when they're back in range.
@@ -22,7 +22,7 @@ There are no accounts, no servers and no internet use at all. Everything lives o
 ```
  phone ──── Bluetooth mesh (@offline-protocol/mesh-sdk) ──── phone ──── phone
    │
-   ├── public card     service "offbeat.v1": name, age, gender, who you want
+   ├── public card     service "plusone.v1": name, age, gender, who you want
    │                   to see, interests, photo hash. Signed, not encrypted.
    ├── full profile    "profile" service request: photo, bio, two prompts
    └── direct messages end-to-end encrypted (MLS): like · unmatch · chat ·

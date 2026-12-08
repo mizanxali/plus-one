@@ -1,4 +1,4 @@
-# Offbeat
+# Plus One
 
 React Native dating app for finding a date among the people physically around you (a coffee shop, a restaurant, the cinema, a park, a gig), fully offline. Phones find each
 other over Bluetooth with `@offline-protocol/mesh-sdk`; there are no accounts,
@@ -27,7 +27,7 @@ cd ios && bundle exec pod install   # after native dependency changes
 - `src/boot.ts`: starts the mesh (or falls back to a local address), demo
   mode, crossed paths and stale-peer cleanup.
 - `src/mesh.ts`: the only file that touches the SDK. The public card as the
-  `offbeat.v1` service, `profile` service requests, encrypted envelopes,
+  `plusone.v1` service, `profile` service requests, encrypted envelopes,
   delivery events, battery reporting.
 - `src/net.ts`: the transport seam. Features send and receive envelopes here;
   the mesh or demo mode (`src/demo.ts`) plugs in underneath.
@@ -55,7 +55,7 @@ cd ios && bundle exec pod install   # after native dependency changes
   and `credits.json`). `scripts/demo-photos.sh` regenerates them and
   `src/demoPhotos.ts`.
 - `design/reference.png`: the visual reference (glass over gradients, kinetic
-  photo cards). Offbeat is a dark-only take on it.
+  photo cards). Plus One is a dark-only take on it.
 
 ## Gotchas
 
@@ -83,11 +83,16 @@ cd ios && bundle exec pod install   # after native dependency changes
 - **Metro** sometimes misses new files; restart it with `--reset-cache`.
 - **Android 17 debug builds** ask for "nearby devices" on first launch. That's
   React Native's `ACCESS_LOCAL_NETWORK` (to reach Metro), only in debug builds.
+- **Name:** the app is Plus One (renamed from Offbeat on 2026-12-08). The
+  native project keeps its old internal names: `ios/Offbeat`, the `Offbeat`
+  Xcode target and scheme, the `Offbeat` JS module name, the `com.offbeat`
+  Android namespace. Only the display names, copy and ids changed (bundle and
+  application id `com.offlineprotocol.plusone`, service `plusone.v1`).
 - **Real phones only** for anything Bluetooth; simulators don't test the mesh.
   On a simulator the mesh fails to start and the app falls back to a local
   address, so demo mode still works.
 - **Content type:** the SDK only accepts its own `ContentType` values, and the
-  outer type is plaintext. Offbeat sends everything as `text`; the kind is
+  outer type is plaintext. Plus One sends everything as `text`; the kind is
   inside the encrypted envelope.
 - **Battery:** the SDK doesn't read the battery on iOS. `src/mesh.ts` reads it
   with react-native-device-info and reports it on both platforms.
@@ -103,7 +108,7 @@ cd ios && bundle exec pod install   # after native dependency changes
   (Reanimated, Skia). Ambient motion must stop in calm mode (`useCalm`).
 - **Privacy:** message kinds travel inside the encrypted body under one
   `content_type`, never as distinct plaintext types.
-- **Copy:** Offbeat is a dating app, and the copy says so: "looking for a
+- **Copy:** Plus One is a dating app, and the copy says so: "looking for a
   date", "who you'd date", "it's a match". Never generic "meet people" or
   "find your people". Never guess pronouns or gender from names.
 - **Git:** commit after each step; commit messages are all lowercase, with no

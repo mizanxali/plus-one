@@ -1,4 +1,4 @@
-// Design tokens. Offbeat is dark only: glass over moving colour.
+// Design tokens. Plus One is dark only: glass over moving colour.
 // Use these instead of raw values in components.
 
 import type { TextStyle } from 'react-native';

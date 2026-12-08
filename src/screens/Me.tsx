@@ -104,7 +104,7 @@ export function Me({ navigation }: TabProps<'Me'>) {
       <Overline>App</Overline>
       <Toggle
         label="Demo mode"
-        sub="Simulated people looking for a date, to try Offbeat alone."
+        sub="Simulated people looking for a date, to try Plus One alone."
         value={settings.demo}
         onChange={v => setSettings({ demo: v })}
       />
