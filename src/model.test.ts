@@ -17,7 +17,7 @@ const me: Profile = {
   gender: 'x',
   genderLabel: 'genderfluid',
   showMe: ['w', 'x'],
-  hereFor: ['Fred again..', 'Bicep', 'Peggy Gou'],
+  interests: ['Bouldering', 'Natural wine', 'Cinema'],
   photo: 'aGVsbG8=',
   updatedAt: 1700000000000,
 };
@@ -31,12 +31,12 @@ test('capabilities are strings with short keys', () => {
   const caps = toCapabilities(cardOf(me));
   for (const v of Object.values(caps)) assert.equal(typeof v, 'string');
   assert.equal(caps.s, 'wx');
-  assert.equal(caps.h, 'Fred again..|Bicep|Peggy Gou');
+  assert.equal(caps.i, 'Bouldering|Natural wine|Cinema');
 });
 
-test('artist names cannot smuggle in extra entries', () => {
-  const caps = toCapabilities({ ...cardOf(me), hereFor: ['A|B|C|D'] });
-  assert.deepEqual(fromCapabilities(me.id, caps)?.hereFor, ['A/B/C/D']);
+test('interests cannot smuggle in extra entries', () => {
+  const caps = toCapabilities({ ...cardOf(me), interests: ['A|B|C|D'] });
+  assert.deepEqual(fromCapabilities(me.id, caps)?.interests, ['A/B/C/D']);
 });
 
 test('cards from other phones are validated', () => {
@@ -81,7 +81,7 @@ test('distance is fuzzy and only uses direct links', () => {
   assert.equal(distanceOf(-50, 0), 'close');
   assert.equal(distanceOf(-60, 0), 'close');
   assert.equal(distanceOf(-70, 0), 'nearby');
-  assert.equal(distanceOf(-85, 0), 'crowd');
-  assert.equal(distanceOf(undefined, 0), 'crowd');
-  assert.equal(distanceOf(-40, 2), 'crowd');
+  assert.equal(distanceOf(-85, 0), 'far');
+  assert.equal(distanceOf(undefined, 0), 'far');
+  assert.equal(distanceOf(-40, 2), 'far');
 });

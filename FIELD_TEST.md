@@ -17,12 +17,12 @@ least three, mixed iOS and Android, ideally one older Android.
       card. Expect seconds.
 - [ ] Photo loads after the card. Time it for a direct link and for one hop.
 - [ ] Three phones in a line, the ends out of each other's range: the far
-      phone shows "in the crowd" and its photo still arrives through the middle.
+      phone shows "further away" and its photo still arrives through the middle.
 - [ ] Someone the filter excludes never shows up, in either direction.
 - [ ] "Hide me": the card disappears from the others within a minute, and
       profile requests come back empty.
 - [ ] Edit the profile: the others see the new name and photo.
-- [ ] Walk away: the card goes from close to nearby to the crowd, then drops
+- [ ] Walk away: the card goes from close to nearby to further away, then drops
       off. The person stays in crossed paths with a "last seen".
 
 ## Likes and matches

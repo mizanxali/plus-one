@@ -80,7 +80,7 @@ export function Me({ navigation }: TabProps<'Me'>) {
           height={cardW * 1.3}
           name={me.name}
           meta={`${me.age} · ${genderText(me)}`}
-          tags={me.hereFor}
+          tags={me.interests}
           live
         />
       </View>

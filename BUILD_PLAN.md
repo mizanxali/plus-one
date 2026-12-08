@@ -1,10 +1,11 @@
 # Offbeat build plan
 
-A dating app for festivals and concerts, fully offline. Offbeat shows you who's
-nearby and looking for a date over Bluetooth, phone to phone, with no accounts
+A proximity dating app, fully offline: find a date among the people physically
+around you, in a coffee shop, a restaurant, the cinema, a park or at a gig. Offbeat
+shows you who's nearby and looking for a date over Bluetooth, phone to phone, with no accounts
 and no signal needed. You like people privately; when it's mutual you match,
 chat, and (if you both agree) use a hot/cold finder to find each other in the
-crowd. No servers, no internet, ever. If a date is going well, you swap numbers
+room. No servers, no internet, ever. If a date is going well, you swap numbers
 before you leave.
 
 **Copy:** Offbeat is explicitly for finding a date. Say so in the app and the
@@ -18,7 +19,8 @@ Built on `@offline-protocol/mesh-sdk` like Radius, WeCare and the other demos.
 |---|---|
 | Matching | Mutual like. Likes are private; nobody learns about one unless it's mutual. |
 | Photos | One small photo per profile (about 15–30 KB), visible to everyone nearby. |
-| Internet | None. Fully offline; matches swap contact details before the event ends. |
+| Internet | None. Fully offline; matches swap contact details before one of them leaves. |
+| Scope | Anywhere people are near each other, not just festivals and concerts (rebranded 2026-12-08). Nothing in the app is music-specific. |
 | Location | Fuzzy distance for everyone. After a match, the finder only works once the other person turns on "help them find me". |
 
 ## What the SDK gives us, and its limits
@@ -42,7 +44,7 @@ The SDK review (version 0.34.0) found these facts, which shape the design:
   encrypted body under one generic content type.
 - **Bluetooth is slow.** The SDK measured 1 MiB in about 198 s (about 5 KB/s),
   so a 25 KB photo takes about 5 s on one hop, and longer through several hops or
-  a busy crowd.
+  a busy room.
 - **iOS in the background still scans and discovers peers, but Android phones
   can't discover a backgrounded iPhone.** Existing links stay up. Android needs
   the SDK's foreground service with its notification.
@@ -108,7 +110,7 @@ the onboarding copy will say plainly.
 | `g` | gender: woman, man or non-binary |
 | `gl` | optional words the person uses for themselves |
 | `s` | show me (who they want to see) |
-| `h` | here for: up to 3 artists |
+| `i` | interests: up to 3 things they're into, free text |
 | `ph` | photo hash, to decide whether to refetch |
 | `t` | updated at |
 
@@ -164,7 +166,7 @@ Like rate limit: 1 per person, and passes are local only.
 - Your finder for B only works while you hold a live grant from B.
 - **Direct link (RSSI available):** Radius's hot/cold screen, with the
   "Geiger" haptics and warmer/colder trend.
-- **Hops only:** "They're about N phones away. Move toward the crowd and
+- **Hops only:** "They're about N phones away. Walk around and
   check again."
 - **This is enforced by the app, not the radio.** Nothing stops a modified app
   from reading signal strength. The README will say so.
@@ -175,7 +177,7 @@ Like rate limit: 1 per person, and passes are local only.
 |---|---|
 | ≥ -60 dBm | Close |
 | -60 to -80 dBm | Nearby |
-| Weaker, or hops > 0 | In the crowd |
+| Weaker, or hops > 0 | Further away |
 
 There is no radar and no position in the feed.
 
@@ -187,14 +189,14 @@ walked past while your phone was in your pocket shows up later.
 
 ### Swapping contacts
 
-Offbeat has no after-event channel, so leaving with a way to reach each other
+Offbeat has no internet channel, so leaving with a way to reach each other
 is up to the two people. To make that easy:
 
 - A "share my contacts" button in chat sends a contact card (phone, Instagram,
   whatever you filled in under Me) as a normal encrypted chat message. You
   choose what to include each time; nothing is shared by default.
-- Matches and chat history stay on the phone after the event. If you're both at
-  another event running Offbeat, the thread picks up again: addresses are stable
+- Matches and chat history stay on the phone after you part. If you're ever near
+  each other again with Offbeat open, the thread picks up: addresses are stable
   and the SDK keeps retrying unsent messages for up to 7 days.
 
 ### Safety
@@ -210,7 +212,7 @@ is up to the two people. To make that easy:
 
 A dark take on the reference (`design/reference.png`): frosted glass over moving colour, with kinetic
 graphics everywhere. Nothing carries over from Radius's black-and-hairline look.
-Dark only, because Offbeat is mostly used at night at gigs.
+Dark only: it reads well in a dim bar or cinema and in daylight alike, and keeps one look.
 
 ### Visual language
 
@@ -309,7 +311,7 @@ phones, before any Bluetooth work.
 ## Settled
 
 - Fully offline; no relay.
-- "Here for" is free text, up to 3 artists.
+- "Into" is free text, up to 3 interests (was "here for: artists" before the rebrand).
 - iOS and Android from day one.
 - No deadline: milestones run in order, and quality wins over speed.
 - Dark only. Design first, as a prototype on fake profiles.

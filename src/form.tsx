@@ -1,5 +1,5 @@
 // Form pieces in glass: text fields, choice chips, the photo picker and the
-// artist list. Shared by onboarding and Edit profile.
+// interest list. Shared by onboarding and Edit profile.
 
 import { useState } from 'react';
 import {
@@ -17,7 +17,7 @@ import { launchImageLibrary } from 'react-native-image-picker';
 import { Camera, Check, Plus, X } from 'lucide-react-native';
 import { Glass, Squish } from './glass';
 import { PhotoCard } from './graphics/PhotoCard';
-import { MAX_ARTIST, MAX_HERE_FOR } from './model';
+import { MAX_INTEREST, MAX_INTERESTS } from './model';
 import { BLUR, C, R, S, T } from './theme';
 
 export function Field({
@@ -65,8 +65,8 @@ export function Choice({
   );
 }
 
-/** Up to 3 artists, typed freely. */
-export function ArtistList({
+/** Up to 3 things you're into, typed freely. */
+export function InterestList({
   value,
   onChange,
 }: {
@@ -75,8 +75,8 @@ export function ArtistList({
 }) {
   const [draft, setDraft] = useState('');
   const add = () => {
-    const a = draft.trim().slice(0, MAX_ARTIST);
-    if (!a || value.length >= MAX_HERE_FOR) return;
+    const a = draft.trim().slice(0, MAX_INTEREST);
+    if (!a || value.length >= MAX_INTERESTS) return;
     if (value.some(v => v.toLowerCase() === a.toLowerCase())) return setDraft('');
     onChange([...value, a]);
     setDraft('');
@@ -99,19 +99,19 @@ export function ArtistList({
           </Squish>
         ))}
       </View>
-      {value.length < MAX_HERE_FOR ? (
+      {value.length < MAX_INTERESTS ? (
         <View style={styles.addRow}>
           <Field
             style={styles.flex}
             value={draft}
             onChangeText={setDraft}
-            placeholder={value.length ? 'Another artist' : 'e.g. Fred again..'}
+            placeholder={value.length ? 'Another one' : 'e.g. Bouldering, natural wine, Studio Ghibli'}
             returnKeyType="done"
             onSubmitEditing={add}
-            maxLength={MAX_ARTIST}
+            maxLength={MAX_INTEREST}
             autoCorrect={false}
           />
-          <Squish onPress={add} accessibilityLabel="Add artist">
+          <Squish onPress={add} accessibilityLabel="Add">
             <Glass radius={24} blur={BLUR.pill} strong style={styles.addBtn}>
               <View style={styles.center}>
                 <Plus size={20} color={C.ink} />
@@ -121,7 +121,7 @@ export function ArtistList({
         </View>
       ) : null}
       <Text style={styles.hint}>
-        {value.length}/{MAX_HERE_FOR}. Tap one to remove it.
+        {value.length}/{MAX_INTERESTS}. Tap one to remove it.
       </Text>
     </View>
   );

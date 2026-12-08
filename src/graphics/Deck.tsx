@@ -159,7 +159,7 @@ const DeckCard = forwardRef<DeckHandle, CardProps>(function DeckCardInner(
           height={height}
           name={item.card.name}
           meta={meta}
-          tags={item.card.hereFor}
+          tags={item.card.interests}
           seed={(parseInt(hash(item.id), 36) % 100) / 100}
           live={index === 0}
           style={styles.shadow}

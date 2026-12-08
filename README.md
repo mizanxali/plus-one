@@ -1,12 +1,12 @@
 # Offbeat
 
-A dating app for festivals and gigs that works with no signal. Offbeat shows you who's here and looking for a date, phone to phone over Bluetooth. You like people privately; when it's mutual it's a match, which opens a chat and, if you both want, a hot/cold finder to find each other in the crowd.
+A dating app for wherever you are right now: a coffee shop, a restaurant, the cinema, a park, a gig. Offbeat shows you who's around you and looking for a date, phone to phone over Bluetooth, with no signal needed. You like people privately; when it's mutual it's a match, which opens a chat and, if you both want, a hot/cold finder to find each other in the room.
 
-There are no accounts, no servers and no internet use at all. Everything lives on the phones, so if the date is going well, swap numbers before the night ends.
+There are no accounts, no servers and no internet use at all. Everything lives on the phones, so if it's going well, swap numbers before one of you leaves.
 
 ## Features
 
-- **Who's up for a date:** everyone nearby looking for a date on Offbeat, as a swipe deck or a two-column grid. Each card shows a photo, name, age and the artists they're here for. Distance is fuzzy on purpose: close, nearby or in the crowd. There's no map and no position.
+- **Who's up for a date:** everyone nearby looking for a date on Offbeat, as a swipe deck or a two-column grid. Each card shows a photo, name, age and up to three things they're into. Distance is fuzzy on purpose: close, nearby or further away. There's no map and no position.
 - **Two-way filter:** you only see people you'd date who'd also want to date someone like you.
 - **Private likes:** a like reaches the other phone but shows nothing. When they like you too, both phones get the "it's a match" moment. Passes never leave your phone.
 - **Chat:** end-to-end encrypted, with sent, delivered and read ticks. A message to a match who wandered off goes out when they're back in range.
@@ -23,14 +23,14 @@ There are no accounts, no servers and no internet use at all. Everything lives o
  phone ──── Bluetooth mesh (@offline-protocol/mesh-sdk) ──── phone ──── phone
    │
    ├── public card     service "offbeat.v1": name, age, gender, who you want
-   │                   to see, artists, photo hash. Signed, not encrypted.
+   │                   to see, interests, photo hash. Signed, not encrypted.
    ├── full profile    "profile" service request: photo, bio, two prompts
    └── direct messages end-to-end encrypted (MLS): like · unmatch · chat ·
                        contact · read · find_grant · find_revoke
 ```
 
 - **Profiles** live on the phone (MMKV). Each phone advertises a small public card and answers profile requests; photos are fetched nearest first and cached by hash.
-- **Identity** is the mesh SDK's `off1…` address. It stays the same between events, so a match from last weekend's festival is still a match at the next one.
+- **Identity** is the mesh SDK's `off1…` address. It never changes, so a match from last week's coffee shop is still a match when you're near each other again.
 - **Messages** all go out as plain `text` with the kind inside the encrypted body, so a phone relaying them can't tell a like from a chat. The SDK holds a message for an absent phone and retries for up to 7 days.
 - **Distance** comes from Bluetooth signal strength on a direct link, and from the hop count through other phones.
 

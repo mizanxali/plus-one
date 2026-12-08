@@ -3,7 +3,7 @@
 // talks to it through src/net.ts and src/peers.ts.
 //
 // - Public card: registered as the `offbeat.v1` service; its capabilities
-//   carry the card (name, age, who you're here for). Anyone nearby sees it.
+//   carry the card (name, age, what you're into). Anyone nearby sees it.
 // - Full profile (photo, bio, prompts): a `profile` service request, answered
 //   only with what the card already promises is public.
 // - Likes, chat, contact cards, read receipts and finder grants: MLS-encrypted

@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Check, X } from 'lucide-react-native';
-import { ArtistList, Choice, Field, PhotoPicker } from '../form';
+import { Choice, Field, InterestList, PhotoPicker } from '../form';
 import { IconButton } from '../glass';
 import { Overline } from '../ui';
 import {
@@ -38,7 +38,7 @@ export function EditProfile({ navigation }: RootProps<'EditProfile'>) {
   const [genderLabel, setGenderLabel] = useState(me.genderLabel ?? '');
   const [showMe, setShowMe] = useState<Gender[]>(me.showMe);
   const [photo, setPhoto] = useState(me.photo);
-  const [hereFor, setHereFor] = useState(me.hereFor);
+  const [interests, setInterests] = useState(me.interests);
   const [bio, setBio] = useState(me.bio ?? '');
   const [promptQ, setPromptQ] = useState(me.prompts?.[0]?.q ?? PROMPT_QUESTIONS[0]);
   const [promptA, setPromptA] = useState(me.prompts?.[0]?.a ?? '');
@@ -50,7 +50,7 @@ export function EditProfile({ navigation }: RootProps<'EditProfile'>) {
     ageN >= MIN_AGE &&
     ageN <= MAX_AGE &&
     showMe.length > 0 &&
-    hereFor.length > 0 &&
+    interests.length > 0 &&
     !!photo;
 
   const save = () => {
@@ -61,7 +61,7 @@ export function EditProfile({ navigation }: RootProps<'EditProfile'>) {
       gender,
       genderLabel: genderLabel.trim() || undefined,
       showMe,
-      hereFor,
+      interests,
       photo,
       bio: bio.trim() || undefined,
       prompts: promptA.trim() ? [{ q: promptQ, a: promptA.trim() }] : undefined,
@@ -126,8 +126,8 @@ export function EditProfile({ navigation }: RootProps<'EditProfile'>) {
             />
           ))}
         </View>
-        <Overline>Here for</Overline>
-        <ArtistList value={hereFor} onChange={setHereFor} />
+        <Overline>Into</Overline>
+        <InterestList value={interests} onChange={setInterests} />
         <Field label="Bio" value={bio} onChangeText={setBio} maxLength={MAX_BIO} multiline />
         <Overline>Prompt</Overline>
         <View style={styles.wrap}>

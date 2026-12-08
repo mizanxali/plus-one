@@ -114,7 +114,7 @@ async function fetchOne(id: string) {
   profileVersion.set(v => v + 1);
 }
 
-// One fetch at a time so a crowd doesn't flood the Bluetooth links. A ~20 KB
+// One fetch at a time so a busy room doesn't flood the Bluetooth links. A ~20 KB
 // photo takes several seconds per hop, so the queue always takes the nearest
 // person first.
 const queued = new Set<string>();

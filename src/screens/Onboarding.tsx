@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArrowLeft, ArrowRight, Bluetooth, EyeOff, Heart, ShieldCheck } from 'lucide-react-native';
 import { Glass, IconButton, Pill } from '../glass';
 import { KineticText, Pulse, Rise } from '../kinetic';
-import { ArtistList, Choice, Field, PhotoPicker } from '../form';
+import { Choice, Field, InterestList, PhotoPicker } from '../form';
 import {
   GENDERS,
   MAX_AGE,
@@ -28,7 +28,7 @@ import {
 import { profileStore, setSettings, type Draft } from '../me';
 import { C, R, S, T } from '../theme';
 
-const STEPS = ['welcome', 'rules', 'name', 'gender', 'photo', 'artists', 'about'] as const;
+const STEPS = ['welcome', 'rules', 'name', 'gender', 'photo', 'interests', 'about'] as const;
 type Step = (typeof STEPS)[number];
 
 export function Onboarding() {
@@ -44,7 +44,7 @@ export function Onboarding() {
   const [genderLabel, setGenderLabel] = useState('');
   const [showMe, setShowMe] = useState<Gender[]>([]);
   const [photo, setPhoto] = useState<string | undefined>();
-  const [hereFor, setHereFor] = useState<string[]>([]);
+  const [interests, setInterests] = useState<string[]>([]);
   const [bio, setBio] = useState('');
   const [promptQ, setPromptQ] = useState(PROMPT_QUESTIONS[0]);
   const [promptA, setPromptA] = useState('');
@@ -57,7 +57,7 @@ export function Onboarding() {
     name: !!name.trim() && Number.isInteger(ageN) && ageN >= MIN_AGE && ageN <= MAX_AGE,
     gender: !!gender && showMe.length > 0,
     photo: !!photo,
-    artists: hereFor.length > 0,
+    interests: interests.length > 0,
     about: true,
   };
 
@@ -68,7 +68,7 @@ export function Onboarding() {
       gender: gender!,
       genderLabel: genderLabel.trim() || undefined,
       showMe,
-      hereFor,
+      interests,
       bio: bio.trim() || undefined,
       prompts: promptA.trim() ? [{ q: promptQ, a: promptA.trim() }] : undefined,
       photo,
@@ -102,12 +102,13 @@ export function Onboarding() {
                 <Text style={styles.badgeText}>no signal needed</Text>
               </Glass>
             </Pulse>
-            <KineticText text="Find a date in the crowd" style={styles.hero} />
+            <KineticText text="Find a date right where you are" style={styles.hero} />
             <Rise delay={900}>
               <Text style={styles.lede}>
-                Offbeat is a dating app for gigs and festivals. It shows you
-                who’s here and looking for a date, phone to phone over
-                Bluetooth. No accounts, no servers, no signal.
+                Offbeat is a dating app for wherever you are: a coffee shop,
+                a park, the cinema, a gig. It shows you who’s around you right
+                now and looking for a date, phone to phone over Bluetooth. No
+                accounts, no servers, no signal needed.
               </Text>
             </Rise>
           </View>
@@ -118,7 +119,7 @@ export function Onboarding() {
             <KineticText text="How it works" style={styles.title} align="left" />
             <Rule icon={Bluetooth} title="Your card is public">
               Anyone nearby looking for a date on Offbeat can see your first
-              name, age, photo and who you’re here for.
+              name, age, photo and what you’re into.
             </Rule>
             <Rule icon={Heart} title="Likes are private">
               Nobody hears about a like unless it’s mutual. Then you match and
@@ -126,11 +127,11 @@ export function Onboarding() {
             </Rule>
             <Rule icon={EyeOff} title="You choose who finds you">
               Everyone sees a rough distance only. A match can find you in the
-              crowd only while you let them.
+              room only while you let them.
             </Rule>
             <Rule icon={ShieldCheck} title="Swap numbers before you leave">
               Offbeat never uses the internet. If a date is going somewhere,
-              swap numbers before the night ends.
+              swap numbers before one of you leaves.
             </Rule>
             <Glass style={styles.row}>
               <Text style={styles.body}>I’m 18 or older</Text>
@@ -222,10 +223,10 @@ export function Onboarding() {
           </View>
         ) : null}
 
-        {step === 'artists' ? (
+        {step === 'interests' ? (
           <View style={styles.block}>
-            <KineticText text="Who are you here for?" style={styles.title} align="left" />
-            <ArtistList value={hereFor} onChange={setHereFor} />
+            <KineticText text="What are you into?" style={styles.title} align="left" />
+            <InterestList value={interests} onChange={setInterests} />
           </View>
         ) : null}
 

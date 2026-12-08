@@ -115,7 +115,7 @@ export function Finder({ route, navigation }: RootProps<'Finder'>) {
   const sub = !grant
     ? 'The finder works only while they let you find them.'
     : rssi == null
-      ? 'Head toward the crowd and check again. The finder needs a direct Bluetooth link.'
+      ? 'Walk around and check again. The finder needs a direct Bluetooth link.'
       : 'Walk around slowly. The pulse speeds up as you get closer.';
 
   return (

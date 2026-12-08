@@ -181,8 +181,8 @@ export function Chat({ route, navigation }: RootProps<'Chat'>) {
         onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
         ListEmptyComponent={
           <Text style={styles.emptyText}>
-            You matched. Say hi, find each other for a drink or a dance, and if
-            it’s going well, swap numbers before the night ends: Offbeat
+            You matched. Say hi, find each other while you’re both here, and
+            if it’s going well, swap numbers before one of you leaves: Offbeat
             doesn’t use the internet.
           </Text>
         }

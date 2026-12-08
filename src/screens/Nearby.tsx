@@ -41,7 +41,7 @@ export function Nearby({ navigation }: TabProps<'Nearby'>) {
           <PersonPill
             source={myPhoto}
             name={me.name}
-            sub={me.hereFor[0] ? `here for ${me.hereFor[0]}` : undefined}
+            sub={me.interests[0] ? `into ${me.interests[0].toLowerCase()}` : undefined}
           />
         ) : (
           <View />

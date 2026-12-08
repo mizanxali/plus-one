@@ -18,32 +18,32 @@ type Seed = {
   gender: Gender;
   genderLabel?: string;
   showMe: Gender[];
-  hereFor: string[];
+  interests: string[];
   bio: string;
   prompts: { q: string; a: string }[];
   /** Chance they like you back. */
-  into: number;
+  likesBack: number;
 };
 
 // Photo i belongs to SEEDS[i]. Genders follow how each photo's subject
 // presents; they're made-up profiles, not claims about the people pictured.
 const SEEDS: Seed[] = [
-  { name: 'Maya', age: 26, gender: 'w', showMe: ['m', 'x'], hereFor: ['Peggy Gou', 'Floating Points'], bio: 'Here for the 2am set and the sunrise after it.', prompts: [{ q: 'Find me at the', a: 'front left, always front left' }], into: 0.8 },
-  { name: 'Theo', age: 29, gender: 'm', showMe: ['w'], hereFor: ['Bicep', 'Four Tet', 'Fred again..'], bio: 'Synth nerd. Will explain modular if you let me.', prompts: [{ q: 'Best gig of my life', a: 'Bicep live at Ally Pally, 2022' }], into: 0.6 },
-  { name: 'Rio', age: 31, gender: 'x', showMe: ['w', 'm', 'x'], hereFor: ['Charli xcx', 'SOPHIE'], bio: 'Glitter is a lifestyle.', prompts: [{ q: 'Ask me about', a: 'my sunglasses collection' }], into: 0.7 },
-  { name: 'Sasha', age: 25, gender: 'w', showMe: ['w', 'x'], hereFor: ['Kaytranada', 'Jamie xx'], bio: 'Dancer by day, also dancer by night.', prompts: [{ q: 'The set I’d cry at', a: 'Jamie xx, every time' }], into: 0.9 },
-  { name: 'Dev', age: 28, gender: 'm', showMe: ['w', 'm'], hereFor: ['Fred again..', 'Overmono'], bio: 'Lost my group three songs ago. Help.', prompts: [{ q: 'My festival survival kit', a: 'earplugs, a poncho and blind optimism' }], into: 0.5 },
-  { name: 'Lena', age: 30, gender: 'w', showMe: ['m'], hereFor: ['Caribou', 'Bonobo'], bio: 'Glasses on, bass up.', prompts: [{ q: 'After the encore, I', a: 'find the nearest falafel' }], into: 0.4 },
-  { name: 'Kofi', age: 27, gender: 'm', showMe: ['w'], hereFor: ['Burna Boy', 'Little Simz'], bio: 'Plaid shirts and good vibes only.', prompts: [{ q: 'Find me at the', a: 'second stage, by the speakers' }], into: 0.7 },
-  { name: 'Ines', age: 24, gender: 'w', showMe: ['m', 'w'], hereFor: ['Fred again..', 'Skrillex', 'Four Tet'], bio: 'Arms up for the whole set.', prompts: [{ q: 'Best gig of my life', a: 'this one, hopefully' }], into: 0.8 },
-  { name: 'Jules', age: 33, gender: 'x', genderLabel: 'genderqueer', showMe: ['w', 'm', 'x'], hereFor: ['Róisín Murphy', 'Arca'], bio: 'Red lipstick, green lasers.', prompts: [{ q: 'Ask me about', a: 'the best drag brunch in town' }], into: 0.6 },
-  { name: 'Marco', age: 32, gender: 'm', showMe: ['w'], hereFor: ['Peggy Gou', 'Honey Dijon'], bio: 'House music, home cooking.', prompts: [{ q: 'After the encore, I', a: 'cook for whoever is still awake' }], into: 0.5 },
-  { name: 'Ada', age: 27, gender: 'w', showMe: ['m', 'x'], hereFor: ['Little Simz', 'Sault'], bio: 'Leather jacket, soft heart.', prompts: [{ q: 'The set I’d cry at', a: 'Sault, if they ever play live' }], into: 0.7 },
-  { name: 'Arjun', age: 29, gender: 'm', showMe: ['w', 'm'], hereFor: ['Anyma', 'Bicep'], bio: 'Will hold your drink while you dance.', prompts: [{ q: 'My festival survival kit', a: 'portable charger for the whole crew' }], into: 0.9 },
-  { name: 'Noor', age: 26, gender: 'w', showMe: ['w', 'm', 'x'], hereFor: ['Jamie xx', 'Romy'], bio: 'Curls, chaos, good company.', prompts: [{ q: 'Find me at the', a: 'glitter tent' }], into: 0.6 },
-  { name: 'Sam', age: 41, gender: 'm', showMe: ['w', 'm'], hereFor: ['Underworld', 'Leftfield'], bio: 'Been raving since before you were born. Still going.', prompts: [{ q: 'Best gig of my life', a: 'Underworld, Glastonbury 1999' }], into: 0.5 },
-  { name: 'Remi', age: 28, gender: 'x', showMe: ['w', 'm', 'x'], hereFor: ['Moderat', 'Bonobo'], bio: 'Locs, lasers and long conversations.', prompts: [{ q: 'Ask me about', a: 'the record I’m making' }], into: 0.7 },
-  { name: 'Freya', age: 30, gender: 'w', showMe: ['m'], hereFor: ['Caribou', 'Fred again..'], bio: 'Mostly here for the visuals.', prompts: [{ q: 'After the encore, I', a: 'sit on the hill and watch everyone leave' }], into: 0.6 },
+  { name: 'Maya', age: 26, gender: 'w', showMe: ['m', 'x'], interests: ['Natural wine', 'Film photography'], bio: 'Usually the one with a book and a cold brew in the corner.', prompts: [{ q: 'My ideal first date', a: 'a flea market, then wherever we end up for lunch' }], likesBack: 0.8 },
+  { name: 'Theo', age: 29, gender: 'm', showMe: ['w'], interests: ['Synths', 'Bouldering', 'Ramen'], bio: 'Will explain modular synths if you let me. You probably shouldn’t.', prompts: [{ q: 'I’m weirdly good at', a: 'finding the best table in any café' }], likesBack: 0.6 },
+  { name: 'Rio', age: 31, gender: 'x', showMe: ['w', 'm', 'x'], interests: ['Thrifting', 'Karaoke'], bio: 'Glitter is a lifestyle.', prompts: [{ q: 'Ask me about', a: 'my sunglasses collection' }], likesBack: 0.7 },
+  { name: 'Sasha', age: 25, gender: 'w', showMe: ['w', 'x'], interests: ['Dance classes', 'Brunch'], bio: 'Dancer by day, brunch enthusiast on weekends.', prompts: [{ q: 'A perfect Sunday', a: 'long brunch, longer walk' }], likesBack: 0.9 },
+  { name: 'Dev', age: 28, gender: 'm', showMe: ['w', 'm'], interests: ['Board games', 'Running'], bio: 'Lost at the self-checkout again. Help.', prompts: [{ q: 'The way to win me over', a: 'challenge me to Catan and let me lose gracefully' }], likesBack: 0.5 },
+  { name: 'Lena', age: 30, gender: 'w', showMe: ['m'], interests: ['Pottery', 'Sci-fi'], bio: 'Glasses on, tea in hand.', prompts: [{ q: 'Find me most weekends at', a: 'the pottery studio, covered in clay' }], likesBack: 0.4 },
+  { name: 'Kofi', age: 27, gender: 'm', showMe: ['w'], interests: ['Football', 'Cooking', 'Afrobeats'], bio: 'Plaid shirts and good vibes only.', prompts: [{ q: 'My ideal first date', a: 'street food and a walk with no plan' }], likesBack: 0.7 },
+  { name: 'Ines', age: 24, gender: 'w', showMe: ['m', 'w'], interests: ['Cinema', 'Swimming', 'Poetry'], bio: 'Front row at every film, back row at every party.', prompts: [{ q: 'Ask me about', a: 'the film I’ve seen eleven times' }], likesBack: 0.8 },
+  { name: 'Jules', age: 33, gender: 'x', genderLabel: 'genderqueer', showMe: ['w', 'm', 'x'], interests: ['Drag brunch', 'Vintage'], bio: 'Red lipstick, strong opinions about pastry.', prompts: [{ q: 'I’m weirdly good at', a: 'guessing what you’ll order' }], likesBack: 0.6 },
+  { name: 'Marco', age: 32, gender: 'm', showMe: ['w'], interests: ['Cooking', 'Cycling'], bio: 'I will cook for you. That’s the whole pitch.', prompts: [{ q: 'A perfect Sunday', a: 'market in the morning, pasta from scratch by night' }], likesBack: 0.5 },
+  { name: 'Ada', age: 27, gender: 'w', showMe: ['m', 'x'], interests: ['Vinyl', 'Hiking'], bio: 'Leather jacket, soft heart.', prompts: [{ q: 'The way to win me over', a: 'a good playlist and a better coffee' }], likesBack: 0.7 },
+  { name: 'Arjun', age: 29, gender: 'm', showMe: ['w', 'm'], interests: ['Cricket', 'Street food', 'Chess'], bio: 'Will hold your coffee while you tie your shoe.', prompts: [{ q: 'Find me most weekends at', a: 'the park with a chess board' }], likesBack: 0.9 },
+  { name: 'Noor', age: 26, gender: 'w', showMe: ['w', 'm', 'x'], interests: ['Bookshops', 'Yoga'], bio: 'Curls, chaos, good company.', prompts: [{ q: 'My ideal first date', a: 'a bookshop where we pick a book for each other' }], likesBack: 0.6 },
+  { name: 'Sam', age: 41, gender: 'm', showMe: ['w', 'm'], interests: ['Gardening', 'Jazz'], bio: 'Grows his own tomatoes and isn’t quiet about it.', prompts: [{ q: 'Ask me about', a: 'the tomato that won a prize' }], likesBack: 0.5 },
+  { name: 'Remi', age: 28, gender: 'x', showMe: ['w', 'm', 'x'], interests: ['Music production', 'Coffee'], bio: 'Locs, headphones and long conversations.', prompts: [{ q: 'I’m weirdly good at', a: 'naming the song in a café in two notes' }], likesBack: 0.7 },
+  { name: 'Freya', age: 30, gender: 'w', showMe: ['m'], interests: ['Galleries', 'Sea swimming'], bio: 'Mostly here for the view.', prompts: [{ q: 'A perfect Sunday', a: 'a cold swim, then a long lunch' }], likesBack: 0.6 },
 ];
 
 const REPLIES = [
@@ -51,9 +51,9 @@ const REPLIES = [
   'where are you right now?',
   'omg same',
   'ok that’s actually so good',
-  'I’m by the big screen near the bar',
-  'want to catch the next set together?',
-  'I lost my group again lol',
+  'I’m by the window, green jacket',
+  'want to grab a coffee while we’re both here?',
+  'ok I’m slightly nervous now lol',
   'that’s the best thing I’ve heard all day',
   'coming over 👀',
 ];
@@ -77,7 +77,7 @@ function profileOf(i: number, t: number): Profile {
     gender: s.gender,
     genderLabel: s.genderLabel,
     showMe: s.showMe,
-    hereFor: s.hereFor,
+    interests: s.interests,
     bio: s.bio,
     prompts: s.prompts,
     updatedAt: t,
@@ -110,7 +110,7 @@ function fakeTransport(i: number) {
       switch (e.k) {
         case 'like':
           // Deterministic per person, so a demo is repeatable.
-          if (seed.into >= 0.6) from({ k: 'like' }, 1200 + i * 150);
+          if (seed.likesBack >= 0.6) from({ k: 'like' }, 1200 + i * 150);
           break;
         case 'chat':
         case 'contact':
@@ -133,7 +133,7 @@ function fakeTransport(i: number) {
   };
 }
 
-/** Starts (or stops) the simulated crowd. */
+/** Starts (or stops) the simulated people nearby. */
 export function setDemo(on: boolean) {
   timers.forEach(clearTimeout);
   timers.clear();
@@ -149,13 +149,13 @@ export function setDemo(on: boolean) {
   // Liked-you-first people, so a like can match at once.
   SEEDS.forEach((s, i) => {
     setFakeTransport(PREFIX + i, fakeTransport(i));
-    if (s.into >= 0.85) {
+    if (s.likesBack >= 0.85) {
       const r = relStore.get()[PREFIX + i];
       if (!r?.theyLiked && !r?.unmatchedAt) receive(PREFIX + i, { k: 'like' });
     }
   });
 
-  // People arrive a few at a time, like a crowd filling in.
+  // People arrive a few at a time, like a room filling up.
   SEEDS.forEach((_, i) => {
     later(300 + i * 420, () => {
       const p = profileOf(i, 1);

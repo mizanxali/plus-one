@@ -21,8 +21,8 @@ export type Profile = {
   genderLabel?: string;
   /** Who they want to see. */
   showMe: Gender[];
-  /** Up to 3 artists they're here for. */
-  hereFor: string[];
+  /** Up to 3 things they're into, in their own words. */
+  interests: string[];
   bio?: string;
   prompts?: Prompt[];
   /** base64 JPEG, ~320 px wide, ~20 KB. */
@@ -41,15 +41,15 @@ export type Card = {
   gender: Gender;
   genderLabel?: string;
   showMe: Gender[];
-  hereFor: string[];
+  interests: string[];
   photoHash?: string;
   updatedAt: number;
 };
 
 export const CARD_VERSION = '1';
-export const MAX_HERE_FOR = 3;
+export const MAX_INTERESTS = 3;
 export const MAX_NAME = 24;
-export const MAX_ARTIST = 32;
+export const MAX_INTEREST = 32;
 export const MAX_BIO = 240;
 export const MAX_ANSWER = 120;
 export const MIN_AGE = 18;
@@ -75,7 +75,7 @@ export function cardOf(p: Profile): Card {
     gender: p.gender,
     genderLabel: p.genderLabel,
     showMe: p.showMe,
-    hereFor: p.hereFor,
+    interests: p.interests,
     photoHash: p.photo ? hash(p.photo) : undefined,
     updatedAt: p.updatedAt,
   };
@@ -89,9 +89,9 @@ export function toCapabilities(c: Card): Record<string, string> {
     a: String(c.age),
     g: c.gender,
     s: c.showMe.join(''),
-    h: c.hereFor
-      .slice(0, MAX_HERE_FOR)
-      .map(a => clip(a, MAX_ARTIST).replace(/\|/g, '/'))
+    i: c.interests
+      .slice(0, MAX_INTERESTS)
+      .map(a => clip(a, MAX_INTEREST).replace(/\|/g, '/'))
       .join('|'),
     t: String(c.updatedAt),
   };
@@ -121,11 +121,11 @@ export function fromCapabilities(
     gender: caps.g,
     genderLabel: caps.gl ? clip(caps.gl, MAX_NAME) : undefined,
     showMe,
-    hereFor: (caps.h ?? '')
+    interests: (caps.i ?? '')
       .split('|')
-      .map(a => clip(a, MAX_ARTIST))
+      .map(a => clip(a, MAX_INTEREST))
       .filter(Boolean)
-      .slice(0, MAX_HERE_FOR),
+      .slice(0, MAX_INTERESTS),
     photoHash: caps.ph || undefined,
     updatedAt: Number(caps.t) || 0,
   };
@@ -148,7 +148,7 @@ export function sanitizeProfile(id: string, raw: unknown): Profile | undefined {
       gender: p.gender as Gender,
       genderLabel: p.genderLabel ? String(p.genderLabel) : undefined,
       showMe: Array.isArray(p.showMe) ? (p.showMe as Gender[]) : [],
-      hereFor: Array.isArray(p.hereFor) ? p.hereFor.map(String) : [],
+      interests: Array.isArray(p.interests) ? p.interests.map(String) : [],
       updatedAt: Number(p.updatedAt) || 0,
     }),
   );
@@ -184,32 +184,32 @@ export function genderText(c: Pick<Card, 'gender' | 'genderLabel'>): string {
   return c.genderLabel || GENDERS.find(g => g.id === c.gender)!.label;
 }
 
-export type Distance = 'close' | 'nearby' | 'crowd';
+export type Distance = 'close' | 'nearby' | 'far';
 
 /**
  * Fuzzy distance for the feed. Signal strength is only known for direct
- * Bluetooth links; anyone reached through other phones is "in the crowd".
+ * Bluetooth links; anyone reached through other phones is "further away".
  */
 export function distanceOf(rssi: number | undefined, hops: number): Distance {
-  if (hops > 0 || rssi == null) return 'crowd';
+  if (hops > 0 || rssi == null) return 'far';
   if (rssi >= -60) return 'close';
   if (rssi >= -80) return 'nearby';
-  return 'crowd';
+  return 'far';
 }
 
 export const DISTANCE_LABEL: Record<Distance, string> = {
   close: 'close',
   nearby: 'nearby',
-  crowd: 'in the crowd',
+  far: 'further away',
 };
 
-export const DISTANCE_RANK: Record<Distance, number> = { close: 0, nearby: 1, crowd: 2 };
+export const DISTANCE_RANK: Record<Distance, number> = { close: 0, nearby: 1, far: 2 };
 
 export const PROMPT_QUESTIONS = [
-  'The set I’d cry at',
-  'Find me at the',
-  'My festival survival kit',
-  'Best gig of my life',
+  'My ideal first date',
+  'Find me most weekends at',
+  'I’m weirdly good at',
+  'The way to win me over',
   'Ask me about',
-  'After the encore, I',
+  'A perfect Sunday',
 ];

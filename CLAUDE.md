@@ -1,6 +1,6 @@
 # Offbeat
 
-React Native dating app for festivals and concerts, fully offline. Phones find each
+React Native dating app for finding a date among the people physically around you (a coffee shop, a restaurant, the cinema, a park, a gig), fully offline. Phones find each
 other over Bluetooth with `@offline-protocol/mesh-sdk`; there are no accounts,
 no servers and no internet use at all. You like people privately; a mutual like
 is a match, which opens chat and (with consent) a hot/cold finder.

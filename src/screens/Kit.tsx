@@ -40,7 +40,7 @@ export function Kit() {
   return (
     <Screen>
       <View style={styles.center}>
-        <PersonPill source={p[0]} name="Kai" sub="here for Fred again.." />
+        <PersonPill source={p[0]} name="Kai" sub="into bouldering" />
       </View>
 
       <KineticText
@@ -92,7 +92,7 @@ export function Kit() {
             width={(cardW - S.md) / 2}
             height={((cardW - S.md) / 2) * 1.35}
             name={i === 2 ? 'Rio' : 'Sasha'}
-            meta={i === 2 ? '31 · nearby' : '25 · in the crowd'}
+            meta={i === 2 ? '31 · nearby' : '25 · further away'}
             strength={strength}
             seed={i / 5}
             radius={R.tile + 4}
@@ -124,7 +124,7 @@ export function Kit() {
 
       <Overline>Chips</Overline>
       <View style={styles.wrap}>
-        {['Fred again..', 'Bicep', 'Peggy Gou', 'Four Tet', 'Charli xcx'].map(
+        {['Bouldering', 'Natural wine', 'Cinema', 'Pottery', 'Board games'].map(
           t => (
             <Chip key={t} label={t} />
           ),
@@ -136,7 +136,7 @@ export function Kit() {
         <Text style={styles.heading}>It’s a match</Text>
         <Text style={styles.body}>
           You both liked each other. Say hi, and if you want, let them find you
-          in the crowd.
+          in the room.
         </Text>
         <View style={styles.rowBetween}>
           <Text style={styles.body}>Low power</Text>

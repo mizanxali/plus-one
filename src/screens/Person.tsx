@@ -54,7 +54,7 @@ export function Person({ route, navigation }: RootProps<'Person'>) {
           height={cardW * 1.3}
           name={card.name}
           meta={[card.age, genderText(card), distance].join(' · ')}
-          tags={card.hereFor}
+          tags={card.interests}
           seed={(parseInt(hash(id), 36) % 100) / 100}
           strength={0.75}
           live
